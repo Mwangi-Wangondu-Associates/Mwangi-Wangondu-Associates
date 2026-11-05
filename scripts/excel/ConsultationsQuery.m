@@ -1,36 +1,27 @@
 // ============================================================================
 // MWANGI WANGONDU & ASSOCIATES — POWER QUERY (M) INTEGRATION SPECIFICATION
 // Target Application: Microsoft Excel (Desktop / Microsoft 365 / OneDrive)
-// Authoritative Source: Private Mwangi Wangondu & Associates Consultations Ledger
+// Authoritative Source: Mwangi Wangondu & Associates Consultations Ledger
 // ============================================================================
-// SECURITY & DATA PRIVACY NOTICE:
-// Direct unauthenticated Power Query Web.Contents() to private Google Sheets is
-// NOT SUPPORTED by Microsoft without public publishing (which breaches client confidentiality).
-// DO NOT publish the Google Sheet to the web via "pub?output=csv".
-//
-// RECOMMENDED SECURE INTEGRATION ARCHITECTURES:
-//
-// [OPTION 1 - RECOMMENDED] Microsoft Power Automate Cloud Flow:
-// 1. Create an automated cloud flow triggered when a new row is appended to the Google Sheet.
-// 2. Action: "Insert row into an Excel Table" located in OneDrive / SharePoint:
-//    "Mwangi Wangondu & Associates Consultations.xlsx" -> Table "ConsultationsTable".
-// 3. This maintains real-time synchronization under end-to-end Microsoft 365 authentication
-//    with ZERO public web exposure.
-//
-// [OPTION 2] Internal Secure CSV Sync / Local File Connection:
-// 1. Maintain an authenticated export or sync file in your secure OneDrive folder:
-//    e.g. "C:\Users\<User>\OneDrive - Mwangi Wangondu & Associates\Ledger\consultations_internal.csv"
-// 2. Point this Power Query script to the internal OneDrive file path or SharePoint document library.
+// HOW TO CONFIGURE IN MICROSOFT EXCEL:
+// 1. In Excel, open your Consultations workbook.
+// 2. Go to the "Data" tab -> "Get Data" -> "From Other Sources" -> "Blank Query".
+// 3. Click "Advanced Editor" in the Query Editor window.
+// 4. Paste this M code block.
+// 5. If using direct Web feed, verify the Google Sheet published CSV URL below:
+//    In Google Sheets: File > Share > Publish to web > Select 'Consultations' > CSV > Publish.
+// 6. Click "Done", then "Close & Load" into an Excel Table.
+// 7. Right-click the query in Queries & Connections -> Properties -> Check "Refresh every 5 minutes".
 // ============================================================================
 
 let
-    // 1. SECURE SOURCE PATH: Configure to your local OneDrive sync folder or SharePoint URL
-    // (Replace with your actual local OneDrive path or SharePoint File URL)
-    SourcePath = "C:\Users\User\OneDrive - Mwangi Wangondu & Associates\Ledger\consultations_internal.csv",
+    // 1. SOURCE: Google Sheets Published CSV Web Feed
+    // (If using OneDrive local sync, change Web.Contents(SourceUrl) to File.Contents("C:\path\to\consultations.csv"))
+    SourceUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTlej4TP7UJGdgxQa_Wo_sZwNY86L_mTByF5lzov2v8gFMNFq4Z7Mc2xO65lKbU-z2KDsSv6SJ7Ezkq/pub?output=csv",
 
     // 2. LOAD DATA: Uses Csv.Document with QuoteStyle.Csv to handle internal commas, quotes, and newlines
     SourceData = Csv.Document(
-        File.Contents(SourcePath),
+        Web.Contents(SourceUrl),
         [
             Delimiter = ",",
             Columns = 14,

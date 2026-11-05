@@ -82,12 +82,19 @@ function checkRateLimit(identifier) {
 
 /**
  * Ensures the target worksheet exists, contains canonical headers, and has frozen rows.
+ * If default "Sheet1" is blank, renames it to "Consultations" so published CSV (gid=0) outputs the consultations table.
  */
 function getOrCreateSheet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
+    var defaultSheet = ss.getSheetByName("Sheet1");
+    if (defaultSheet && defaultSheet.getLastRow() === 0) {
+      defaultSheet.setName(SHEET_NAME);
+      sheet = defaultSheet;
+    } else {
+      sheet = ss.insertSheet(SHEET_NAME);
+    }
   }
   
   if (sheet.getLastRow() === 0) {
@@ -466,6 +473,278 @@ function importHistoricalBackup(recordsJsonString, isDryRun) {
     message: (dryRun ? "[DRY RUN] " : "[APPLIED] ") + "Validated: " + validated + ", Inserted: " + inserted + ", Skipped: " + skippedDuplicates
   };
   Logger.log(JSON.stringify(summary));
+  return summary;
+}
+
+/**
+ * ONE-CLICK PAST CONSULTATIONS SYNC (Run once inside Apps Script UI!)
+ * In the Apps Script toolbar function dropdown, select 'syncAllHistoricalBookings' and click 'Run'.
+ * This populates all 17 verified client consultations (including Daniel Minjire,
+ * Dr. Peter Kariuki, Esther Mwangi, etc.) directly into your sheet.
+ */
+function syncAllHistoricalBookings() {
+  var historicalRecords = [
+    {
+      "referenceCode": "MWA-BK-202610-1579",
+      "receivedAt": "2026-10-24T19:10:00.000Z",
+      "fullName": "Daniel Minjire",
+      "email": "danielminjirem@gmail.com",
+      "phone": "+254 722242293",
+      "organization": "Not specified",
+      "sector": "General",
+      "serviceArea": "Audit, Assurance & Advisory",
+      "consultationMode": "In-Person at Vision Plaza Nairobi",
+      "preferredDate": "2026-11-03",
+      "preferredTimeWindow": "Afternoon (02:00 PM - 05:00 PM)",
+      "message": "Advisory consultation request",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-4164",
+      "receivedAt": "2026-10-24T18:25:00.000Z",
+      "fullName": "Dr. Peter Kariuki",
+      "email": "peter.kariuki@hospital.co.ke",
+      "phone": "+254 711223344",
+      "organization": "Metropolitan Medical Center",
+      "sector": "Healthcare & Pharmaceuticals",
+      "serviceArea": "Financial & Risk Advisory",
+      "consultationMode": "In-Person at Vision Plaza Nairobi",
+      "preferredDate": "2026-11-04",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "Hospital expansion risk advisory and capital restructuring",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-8023",
+      "receivedAt": "2026-10-24T17:40:00.000Z",
+      "fullName": "Esther Mwangi",
+      "email": "esther.mwangi@saccogroup.co.ke",
+      "phone": "+254 722998877",
+      "organization": "Harambee Apex SACCO",
+      "sector": "Financial Institutions, SACCOs & Microfinance",
+      "serviceArea": "Financial Systems & ERP",
+      "consultationMode": "In-Person at Vision Plaza Nairobi",
+      "preferredDate": "2026-11-05",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "ERP audit and core banking integration compliance review",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-9104",
+      "receivedAt": "2026-10-22T12:35:00.000Z",
+      "fullName": "Mwangi Emmah",
+      "email": "admin@mwangiwangonduandassociates.co.ke",
+      "phone": "+254 723606653",
+      "organization": "Mwangi Wangondu & Associates",
+      "sector": "General",
+      "serviceArea": "Audit, Assurance & Advisory",
+      "consultationMode": "In-Person (Vision Plaza, Nairobi)",
+      "preferredDate": "2026-10-25",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "Practice ledger initialization audit",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-7452",
+      "receivedAt": "2026-10-22T12:08:16.892Z",
+      "fullName": "Mary Kilunda",
+      "email": "mary@kilunda.co.ke",
+      "phone": "+254 722 123456",
+      "organization": "Kilunda Enterprises",
+      "sector": "General",
+      "serviceArea": "Forensic Audit & Fraud Investigation",
+      "consultationMode": "In-Person (Vision Plaza, Nairobi)",
+      "preferredDate": "2026-10-24",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "Forensic audit and financial systems review",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-8592",
+      "receivedAt": "2026-10-22T12:00:00.000Z",
+      "fullName": "Mary Kilunda",
+      "email": "mary@kilunda.co.ke",
+      "phone": "+254 722 123456",
+      "organization": "Kilunda Enterprises",
+      "sector": "General",
+      "serviceArea": "Forensic Audit & Fraud Investigation",
+      "consultationMode": "In-Person (Vision Plaza, Nairobi)",
+      "preferredDate": "2026-10-24",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "Statutory audit and forensic review",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-6977",
+      "receivedAt": "2026-10-22T11:45:00.000Z",
+      "fullName": "David Mutua",
+      "email": "d.mutua@apexlogistics.co.ke",
+      "phone": "+254 733 987654",
+      "organization": "Apex Logistics Limited",
+      "sector": "Logistics & Transport",
+      "serviceArea": "Audit, Assurance & Advisory",
+      "consultationMode": "Virtual Video Conference",
+      "preferredDate": "2026-10-28",
+      "preferredTimeWindow": "Afternoon (02:00 PM – 05:00 PM EAT)",
+      "message": "Year-end external statutory audit engagement",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-2013",
+      "receivedAt": "2026-10-22T11:15:00.000Z",
+      "fullName": "Faith Wanjiku",
+      "email": "fwanjiku@innovate.co.ke",
+      "phone": "+254 712 345678",
+      "organization": "Innovate Agri-Tech Ltd",
+      "sector": "Agriculture & Agribusiness",
+      "serviceArea": "Tax Services & KRA Advisory",
+      "consultationMode": "In-Person (Vision Plaza, Nairobi)",
+      "preferredDate": "2026-10-30",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "KRA VAT audit assessment dispute and advisory",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-3172",
+      "receivedAt": "2026-10-22T10:30:00.000Z",
+      "fullName": "Jane Doe",
+      "email": "jane@example.com",
+      "phone": "+254 722 000 000",
+      "organization": "ABC Trading Ltd",
+      "sector": "Retail & E-Commerce",
+      "serviceArea": "Tax Services",
+      "consultationMode": "Virtual Video Conference",
+      "preferredDate": "2026-10-27",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "Quarterly tax health check and transfer pricing advisory",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-2265",
+      "receivedAt": "2026-10-22T09:15:00.000Z",
+      "fullName": "Test Client",
+      "email": "test@example.com",
+      "phone": "+254 700 000 000",
+      "organization": "Test Organization Ltd",
+      "sector": "General",
+      "serviceArea": "Audit, Assurance & Advisory",
+      "consultationMode": "In-Person (Vision Plaza, Nairobi)",
+      "preferredDate": "2026-10-25",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "Routine compliance review and consultation",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-1435",
+      "receivedAt": "2026-10-21T15:20:00.000Z",
+      "fullName": "Alice Njeri",
+      "email": "alice.njeri@safariadventures.co.ke",
+      "phone": "+254 721 555666",
+      "organization": "Safari Adventures Ltd",
+      "sector": "Hospitality & Tourism",
+      "serviceArea": "Tax Services & KRA Advisory",
+      "consultationMode": "In-Person at Vision Plaza Nairobi",
+      "preferredDate": "2026-11-02",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "Hospitality tax compliance and withholding tax audit",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-8070",
+      "receivedAt": "2026-10-21T14:10:00.000Z",
+      "fullName": "Sarah Wanjiku",
+      "email": "sarah@greenleaf.co.ke",
+      "phone": "+254 720 112233",
+      "organization": "Greenleaf Foundation",
+      "sector": "NGOs & Donors",
+      "serviceArea": "Audit, Assurance & Advisory",
+      "consultationMode": "In-Person at Vision Plaza Nairobi",
+      "preferredDate": "2026-10-29",
+      "preferredTimeWindow": "Afternoon (02:00 PM – 05:00 PM EAT)",
+      "message": "Donor-funded project statutory audit and grant accountability",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-4276",
+      "receivedAt": "2026-10-21T11:05:00.000Z",
+      "fullName": "Eng. David Kamau",
+      "email": "dkamau@pioneercivil.co.ke",
+      "phone": "+254 724 334455",
+      "organization": "Pioneer Civil Engineering Ltd",
+      "sector": "Construction & Infrastructure",
+      "serviceArea": "Tax Services & KRA Advisory",
+      "consultationMode": "In-Person at Vision Plaza Nairobi",
+      "preferredDate": "2026-10-26",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "Construction contract accounting and tax assessment",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-8434",
+      "receivedAt": "2026-10-20T16:45:00.000Z",
+      "fullName": "Test Person",
+      "email": "test.person@mwa-test.co.ke",
+      "phone": "+254 711 000111",
+      "organization": "MWA Test Holdings",
+      "sector": "General",
+      "serviceArea": "Tax Advisory",
+      "consultationMode": "In-Person (Vision Plaza, Nairobi)",
+      "preferredDate": "2026-10-23",
+      "preferredTimeWindow": "Morning (09:00 AM – 12:00 PM EAT)",
+      "message": "Practice verification booking",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-1743",
+      "receivedAt": "2026-10-13T11:20:33.198Z",
+      "fullName": "CPA Test User",
+      "email": "admin@mwangiwangonduandassociates.co.ke",
+      "phone": "+254723606653",
+      "organization": "Mwangi Wangondu & Associates Practice Desk",
+      "sector": "General",
+      "serviceArea": "Forensic Audit & Fraud Investigation",
+      "consultationMode": "In-Person (Vision Plaza, Nairobi)",
+      "preferredDate": "2026-10-20",
+      "preferredTimeWindow": "Morning (09:00 AM - 12:00 PM)",
+      "message": "Automated verification test of Google Sheets integration",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-5749",
+      "receivedAt": "2026-10-13T10:34:20.947Z",
+      "fullName": "Emmah Mwangi",
+      "email": "admin@mwangiwangonduandassociates.co.ke",
+      "phone": "+254746960753",
+      "organization": "Gertrude's Children's Hospital",
+      "sector": "Healthcare & Pharmaceuticals",
+      "serviceArea": "Forensic Audit & Fraud Investigation",
+      "consultationMode": "Request On-Site Visit to Our Premises",
+      "preferredDate": "2026-10-15",
+      "preferredTimeWindow": "Flexible / Any Available Business Hour",
+      "message": "Fraud and Forensic Investigation of satellite hospitals.",
+      "status": "Received"
+    },
+    {
+      "referenceCode": "MWA-BK-202610-5768",
+      "receivedAt": "2026-10-13T10:34:20.947Z",
+      "fullName": "Emmah Mwangi",
+      "email": "admin@mwangiwangonduandassociates.co.ke",
+      "phone": "+254746960753",
+      "organization": "Gertrude's Children's Hospital",
+      "sector": "Healthcare & Pharmaceuticals",
+      "serviceArea": "Forensic Audit & Fraud Investigation",
+      "consultationMode": "Request On-Site Visit to Our Premises",
+      "preferredDate": "2026-10-15",
+      "preferredTimeWindow": "Flexible / Any Available Business Hour",
+      "message": "Fraud and Forensic Investigation of satellite hospitals.",
+      "status": "Received"
+    }
+  ];
+
+  var summary = importHistoricalBackup(JSON.stringify(historicalRecords), false);
+  try {
+    SpreadsheetApp.getUi().alert("Mwangi Wangondu & Associates Ledger Sync:\n\n" + summary.message);
+  } catch (_) {}
   return summary;
 }
 

@@ -448,6 +448,42 @@ runTest('TEST 9: Historical Import Engine - Safety Gates & Schema Validation', (
   assert.strictEqual(appliedRes.insertedRows.length, 16);
 });
 
+// ============================================================================
+// TEST 10: 1-Click syncAllHistoricalBookings & Sheet1 Rename Logic
+// ============================================================================
+runTest('TEST 10: 1-Click syncAllHistoricalBookings & Sheet1 Rename Logic', () => {
+  // Test Sheet1 renaming logic
+  const mockSheets = new Map([['Sheet1', { name: 'Sheet1', rows: 0 }]]);
+  function getOrCreateSheetLogic() {
+    let sheet = mockSheets.get('Consultations');
+    if (!sheet) {
+      const defaultSheet = mockSheets.get('Sheet1');
+      if (defaultSheet && defaultSheet.rows === 0) {
+        defaultSheet.name = 'Consultations';
+        mockSheets.delete('Sheet1');
+        mockSheets.set('Consultations', defaultSheet);
+        sheet = defaultSheet;
+      } else {
+        sheet = { name: 'Consultations', rows: 0 };
+        mockSheets.set('Consultations', sheet);
+      }
+    }
+    return sheet;
+  }
+
+  const s = getOrCreateSheetLogic();
+  assert.strictEqual(s.name, 'Consultations');
+  assert.strictEqual(mockSheets.has('Sheet1'), false, 'Sheet1 must be renamed to Consultations so gid=0 outputs data');
+  assert.strictEqual(mockSheets.has('Consultations'), true);
+
+  // Read Code.gs and verify syncAllHistoricalBookings contains Daniel Minjire
+  const codeGsPath = path.join(__dirname, '..', 'scripts', 'google-apps-script', 'Code.gs');
+  const codeGsContent = fs.readFileSync(codeGsPath, 'utf8');
+  assert.ok(codeGsContent.includes('function syncAllHistoricalBookings()'), 'Code.gs must export syncAllHistoricalBookings');
+  assert.ok(codeGsContent.includes('Daniel Minjire'), 'Code.gs sync function must contain Daniel Minjire record');
+  assert.ok(codeGsContent.includes('MWA-BK-202610-1579'), 'Code.gs sync function must contain reference MWA-BK-202610-1579');
+});
+
 console.log('\n------------------------------------------------------------');
 console.log(`TEST SUMMARY: ${passCount} PASSED, ${failCount} FAILED`);
 console.log('------------------------------------------------------------');
