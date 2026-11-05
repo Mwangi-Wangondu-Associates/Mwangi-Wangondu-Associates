@@ -506,7 +506,7 @@ app.post('/api/consultation', async (req, res) => {
 
   } catch (err) {
     console.error('Error processing consultation submission:', err);
-    const errMsg = 'An internal server error occurred while processing your consultation request. Please reach us directly at mwangiemmah2023@gmail.com or +254 723606653.';
+    const errMsg = 'An internal server error occurred while processing your consultation request. Please reach us directly at admin@mwangiwangonduandassociates.co.ke or +254 723606653.';
     if (expectsJson(req)) {
       return res.status(500).json({ success: false, confirmed: false, error: errMsg });
     }
@@ -571,7 +571,7 @@ app.post('/api/contact', (req, res) => {
 
   } catch (err) {
     console.error('Error processing contact form submission:', err);
-    const errMsg = 'An error occurred while transmitting your message. Please reach us at mwangiemmah2023@gmail.com or call +254 723606653.';
+    const errMsg = 'An error occurred while transmitting your message. Please reach us at admin@mwangiwangonduandassociates.co.ke or call +254 723606653.';
     if (expectsJson(req)) {
       return res.status(500).json({ success: false, error: errMsg });
     }
