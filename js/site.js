@@ -512,7 +512,7 @@ function initContactForm() {
         form.reset();
         feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
-        const errText = result.error || 'Failed to submit inquiry. Please call +254 723606653 or email mwangiemmah2023@gmail.com.';
+        const errText = result.error || 'Failed to submit inquiry. Please call +254 723606653 or email admin@mwangiwangonduandassociates.co.ke.';
         showFeedback(feedbackBox, errText, 'error');
       }
     } catch (err) {
@@ -523,7 +523,7 @@ function initContactForm() {
       } catch (submitErr) {
         showFeedback(
           feedbackBox,
-          'A connection error occurred. Please contact mwangiemmah2023@gmail.com or call +254 723606653.',
+          'A connection error occurred. Please contact admin@mwangiwangonduandassociates.co.ke or call +254 723606653.',
           'error'
         );
       }
