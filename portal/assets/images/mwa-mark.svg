@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Mwangi Wangondu &amp; Associates Monogram">
+  <rect width="64" height="64" rx="10" fill="#0F2342"/>
+  <rect x="3" y="3" width="58" height="58" rx="8" fill="none" stroke="#B8924A" stroke-width="1.5" stroke-opacity="0.7"/>
+  <path d="M13 44V20h5.2l7.6 14.4L33.4 20h5.2v24h-4.6V28.4l-6.4 11.8h-3.6l-6.4-11.8V44H13z" fill="#FFFFFF"/>
+  <path d="M41.5 44L47 20h4.2l5.8 24h-4.3l-1.1-5.2h-4.9L45.6 44h-4.1zm6-8.9h3.4l-1.7-8.2-1.7 8.2z" fill="#B8924A"/>
+</svg>

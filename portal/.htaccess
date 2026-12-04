@@ -1,0 +1,28 @@
+# Mwangi Wangondu & Associates Portal — Apache Root Rules
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Block hidden sensitive files and template/documentation extensions (preserve .well-known for AutoSSL)
+<FilesMatch "(^\.(htaccess|htpasswd|git|env|installed)|composer\.(json|lock)|\.sql$|\.md$|\.example\.php$|\.log$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Disable direct web execution/access inside sensitive subdirectories if mod_rewrite is enabled
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^\.well-known/ - [L]
+    RewriteRule ^(config|database|includes|storage|docs)/ - [F,L]
+</IfModule>

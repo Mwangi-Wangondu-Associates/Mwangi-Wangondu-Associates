@@ -233,8 +233,8 @@ img {
 .navbar-nav .nav-link {
   color: rgba(255, 255, 255, 0.9) !important;
   font-weight: 500;
-  font-size: 0.95rem;
-  padding: 0.6rem 1rem !important;
+  font-size: 0.92rem;
+  padding: 0.55rem 0.78rem !important;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
   position: relative;
@@ -254,28 +254,41 @@ img {
   content: '';
   position: absolute;
   bottom: 2px;
-  left: 1rem;
-  right: 1rem;
+  left: 0.78rem;
+  right: 0.78rem;
   height: 2px;
   background-color: var(--accent-color);
   border-radius: 2px;
 }
 
 .nav-portal-link {
-  color: #cbd5e1 !important;
-  font-size: 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f8fafc !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
   border-radius: var(--radius-sm);
-  padding: 0.45rem 0.85rem !important;
+  padding: 0.52rem 0.88rem !important;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
   transition: all var(--transition-fast);
+  text-decoration: none;
 }
-.nav-portal-link:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff !important;
-  border-color: rgba(255, 255, 255, 0.4);
+.nav-portal-link:hover,
+.nav-portal-link:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.68);
+  transform: translateY(-1px);
+}
+@media (max-width: 991.98px) {
+  .nav-portal-link {
+    width: 100%;
+    margin-top: 0.45rem;
+  }
 }
 
 /* --------------------------------------------------------------------------

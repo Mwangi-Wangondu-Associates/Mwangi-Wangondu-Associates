@@ -1,0 +1,9 @@
+config/database.php
+config/app.php
+storage/.installed
+storage/uploads/*
+!storage/uploads/.htaccess
+!storage/uploads/.gitkeep
+storage/logs/*
+!storage/logs/.gitkeep
+*.log

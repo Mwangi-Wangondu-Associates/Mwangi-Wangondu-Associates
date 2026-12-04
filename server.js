@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { mountDemoPortalRoutes } from './demo-portal-api.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -378,6 +379,9 @@ app.get(['/contact', '/contact-us', '/contactpage'], (req, res) => {
 app.get(['/portal', '/dashboard', '/admin', '/consultations-list'], (req, res) => {
   res.sendFile(path.join(__dirname, 'portal.html'));
 });
+
+// Isolated Interactive Employee Portal Demo Preview (strictly separate from /portal consultation ledger)
+mountDemoPortalRoutes(app, dataDir);
 
 // Helper to determine if request expects JSON
 function expectsJson(req) {
@@ -828,156 +832,15 @@ app.get('/api/consultations/export.csv', handleExportCSV);
 app.get('/api/consultations/export.xlsx', handleExportCSV);
 app.get('/api/consultations/export.excel', handleExportCSV);
 
-// Google Apps Script template endpoint for quick deployment
+// Google Apps Script template endpoint for quick deployment (serves authoritative Code.gs)
 app.get('/api/google-sheets-script', (req, res) => {
-  const script = `// ============================================================================
-// MWANGI WANGONDU & ASSOCIATES — LIVE GOOGLE SHEETS & EXCEL SYNC
-// 1. Open your Google Sheet
-// 2. Click Extensions > Apps Script
-// 3. Paste this code into Code.gs and click Save
-// 4. Click Deploy > Manage Deployments > Edit (or New Deployment)
-//    - Select type: Web app
-//    - Execute as: 'Me'
-//    - Who has access: 'Anyone' (CRITICAL to avoid 401/sign-in blocks)
-// 5. Run 'syncAllExistingConsultations' once to load all past bookings instantly!
-// ============================================================================
-
-function setupSheetHeaders(sheet) {
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow([
-      "Reference Code",
-      "Timestamp",
-      "Full Name",
-      "Email",
-      "Phone / WhatsApp",
-      "Organization",
-      "Industry Sector",
-      "Primary Service Area",
-      "Format / Mode",
-      "Preferred Date",
-      "Time Window",
-      "Scope Description",
-      "Source"
-    ]);
-    var headerRange = sheet.getRange(1, 1, 1, 13);
-    headerRange.setFontWeight("bold");
-    headerRange.setBackground("#001f3f");
-    headerRange.setFontColor("#ffffff");
-    sheet.setFrozenRows(1);
-  }
-}
-
-function processBooking(data) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  setupSheetHeaders(sheet);
-
-  var ref = data.referenceCode || ("MWA-BK-" + Utilities.formatDate(new Date(), "GMT+3", "yyyyMM-") + Math.floor(1000 + Math.random() * 9000));
-  
-  sheet.appendRow([
-    ref,
-    data.timestamp || Utilities.formatDate(new Date(), "GMT+3", "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    data.fullName || data.name || "",
-    data.email || "",
-    data.phone || "",
-    data.organization || "Not specified",
-    data.sector || "General",
-    data.serviceArea || data.service || "",
-    data.consultationMode || data.mode || "In-Person (Vision Plaza, Nairobi)",
-    data.preferredDate || data.date || "Flexible",
-    data.preferredTimeWindow || data.time || "Business Hours",
-    data.message || "",
-    data.source || "MWA Website"
-  ]);
-
-  return { status: "success", referenceCode: ref, message: "Consultation appended to Google Sheet" };
-}
-
-// Handles POST requests from website forms and server sync
-function doPost(e) {
   try {
-    var data = {};
-    if (e && e.postData && e.postData.contents) {
-      try {
-        data = JSON.parse(e.postData.contents);
-      } catch (err) {
-        data = e.parameter || {};
-      }
-    } else if (e && e.parameter) {
-      data = e.parameter;
-    }
-    
-    var res = processBooking(data);
-    return ContentService.createTextOutput(JSON.stringify(res))
-      .setMimeType(ContentService.MimeType.JSON);
+    const scriptPath = path.join(__dirname, 'scripts', 'google-apps-script', 'Code.gs');
+    const scriptContent = fs.readFileSync(scriptPath, 'utf8');
+    res.type('text/javascript').send(scriptContent);
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
+    res.status(500).type('text/plain').send('// Failed to read Code.gs: ' + err.message);
   }
-}
-
-// Handles GET requests from web beacons and direct browser test
-function doGet(e) {
-  try {
-    if (e && e.parameter && (e.parameter.name || e.parameter.email || e.parameter.referenceCode)) {
-      var res = processBooking(e.parameter);
-      return ContentService.createTextOutput(JSON.stringify(res))
-        .setMimeType(ContentService.MimeType.JSON);
-    }
-    return ContentService.createTextOutput(JSON.stringify({ status: "ready", firm: "Mwangi Wangondu & Associates" }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}
-
-// ============================================================================
-// ONE-CLICK PAST BOOKINGS SYNC (Run this once inside Apps Script!)
-// Immediately imports all existing consultations (Daniel Minjire, Dr. Peter Kariuki, etc.)
-// ============================================================================
-function syncAllExistingConsultations() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  setupSheetHeaders(sheet);
-
-  var url = "https://raw.githubusercontent.com/Mwangi-Wangondu-Associates/Mwangi-Wangondu-Associates/main/data/consultations.json";
-  var res = UrlFetchApp.fetch(url);
-  var bookings = JSON.parse(res.getContentText());
-
-  var existingRefs = {};
-  var lastRow = sheet.getLastRow();
-  if (lastRow > 1) {
-    var refs = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
-    for (var i = 0; i < refs.length; i++) {
-      if (refs[i][0]) existingRefs[refs[i][0]] = true;
-    }
-  }
-
-  var importedCount = 0;
-  for (var i = bookings.length - 1; i >= 0; i--) {
-    var b = bookings[i];
-    if (!existingRefs[b.referenceCode]) {
-      sheet.appendRow([
-        b.referenceCode,
-        b.receivedAt || "",
-        b.fullName || b.name || "",
-        b.email || "",
-        b.phone || "",
-        b.organization || "Not specified",
-        b.sector || "General",
-        b.serviceArea || b.service || "",
-        b.consultationMode || "In-Person",
-        b.preferredDate || b.date || "Flexible",
-        b.preferredTimeWindow || b.time || "Business Hours",
-        b.message || "",
-        "MWA Historical Ledger"
-      ]);
-      importedCount++;
-    }
-  }
-
-  SpreadsheetApp.getUi().alert("Import Complete: " + importedCount + " consultations loaded into sheet!");
-}`;
-  res.type('text/javascript').send(script);
 });
 
 // Health & Submissions count inspection endpoint
@@ -1000,6 +863,40 @@ app.get('/api/status', (req, res) => {
       syncedToGoogleSheets: !!consultations[0].syncedToGoogleSheets
     } : null
   });
+});
+
+// Download endpoint for packaged Truehost PHP Employee Portal archive
+app.get('/mwa-employee-portal.zip', (req, res) => {
+  const zipPath = path.join(__dirname, 'mwa-employee-portal.zip');
+  if (!fs.existsSync(zipPath)) {
+    return res.status(404).send('Portal deployment archive not found.');
+  }
+  res.setHeader('Content-Type', 'application/zip');
+  res.setHeader('Content-Disposition', 'attachment; filename="mwa-employee-portal.zip"');
+  return res.sendFile(zipPath);
+});
+
+// Prevent raw static exposure of PHP/SQL/config/storage files in the Node.js preview
+app.use(['/portal/*', '/portal/'], (req, res, next) => {
+  if (req.originalUrl === '/portal' || req.originalUrl === '/portal/') {
+    // Allow /portal to continue serving existing Consultation Portal if requested without subpath
+    if (req.originalUrl === '/portal') {
+      return next();
+    }
+  }
+  return res.status(403).type('html').send(
+    '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>MWA Employee Portal — Deploy to Truehost cPanel</title>' +
+    '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;padding:48px 20px;margin:0}' +
+    '.box{max-width:640px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:28px}' +
+    'h1{font-size:20px;color:#0f2342;margin-top:0}p{line-height:1.6;color:#475569}' +
+    '.btn{display:inline-block;margin-top:12px;padding:10px 16px;background:#0f2342;color:#fff;text-decoration:none;border-radius:6px;font-weight:600}' +
+    '</style></head><body><div class="box">' +
+    '<h1>PHP Runtime Required (Truehost cPanel)</h1>' +
+    '<p>The MWA Employee Portal is built on <strong>PHP 8.x + MySQL/MariaDB</strong>. This AI Studio preview runs Node.js without a PHP interpreter, so PHP source files are protected and not executed here.</p>' +
+    '<p>Download the verified deployment package below and extract it into your Truehost subdomain root (<code>portal.mwangiwangonduandassociates.co.ke</code>):</p>' +
+    '<a class="btn" href="/mwa-employee-portal.zip">Download mwa-employee-portal.zip</a>' +
+    '</div></body></html>'
+  );
 });
 
 // Serve static assets and HTML pages with no-cache headers to prevent stale browser scripts
