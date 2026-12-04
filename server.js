@@ -2,6 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { mountDemoPortalRoutes } from './demo-portal-api.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -378,6 +379,9 @@ app.get(['/contact', '/contact-us', '/contactpage'], (req, res) => {
 app.get(['/portal', '/dashboard', '/admin', '/consultations-list'], (req, res) => {
   res.sendFile(path.join(__dirname, 'portal.html'));
 });
+
+// Isolated Interactive Employee Portal Demo Preview (strictly separate from /portal consultation ledger)
+mountDemoPortalRoutes(app, dataDir);
 
 // Helper to determine if request expects JSON
 function expectsJson(req) {
@@ -859,6 +863,40 @@ app.get('/api/status', (req, res) => {
       syncedToGoogleSheets: !!consultations[0].syncedToGoogleSheets
     } : null
   });
+});
+
+// Download endpoint for packaged Truehost PHP Employee Portal archive
+app.get('/mwa-employee-portal.zip', (req, res) => {
+  const zipPath = path.join(__dirname, 'mwa-employee-portal.zip');
+  if (!fs.existsSync(zipPath)) {
+    return res.status(404).send('Portal deployment archive not found.');
+  }
+  res.setHeader('Content-Type', 'application/zip');
+  res.setHeader('Content-Disposition', 'attachment; filename="mwa-employee-portal.zip"');
+  return res.sendFile(zipPath);
+});
+
+// Prevent raw static exposure of PHP/SQL/config/storage files in the Node.js preview
+app.use(['/portal/*', '/portal/'], (req, res, next) => {
+  if (req.originalUrl === '/portal' || req.originalUrl === '/portal/') {
+    // Allow /portal to continue serving existing Consultation Portal if requested without subpath
+    if (req.originalUrl === '/portal') {
+      return next();
+    }
+  }
+  return res.status(403).type('html').send(
+    '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>MWA Employee Portal — Deploy to Truehost cPanel</title>' +
+    '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;padding:48px 20px;margin:0}' +
+    '.box{max-width:640px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:28px}' +
+    'h1{font-size:20px;color:#0f2342;margin-top:0}p{line-height:1.6;color:#475569}' +
+    '.btn{display:inline-block;margin-top:12px;padding:10px 16px;background:#0f2342;color:#fff;text-decoration:none;border-radius:6px;font-weight:600}' +
+    '</style></head><body><div class="box">' +
+    '<h1>PHP Runtime Required (Truehost cPanel)</h1>' +
+    '<p>The MWA Employee Portal is built on <strong>PHP 8.x + MySQL/MariaDB</strong>. This AI Studio preview runs Node.js without a PHP interpreter, so PHP source files are protected and not executed here.</p>' +
+    '<p>Download the verified deployment package below and extract it into your Truehost subdomain root (<code>portal.mwangiwangonduandassociates.co.ke</code>):</p>' +
+    '<a class="btn" href="/mwa-employee-portal.zip">Download mwa-employee-portal.zip</a>' +
+    '</div></body></html>'
+  );
 });
 
 // Serve static assets and HTML pages with no-cache headers to prevent stale browser scripts

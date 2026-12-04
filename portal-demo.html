@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MWA Employee Portal — Interactive Demo Preview | Mwangi Wangondu &amp; Associates</title>
+  <meta name="description" content="Isolated interactive demo preview of the Mwangi Wangondu & Associates (MWA) Employee Portal across all six staff roles.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #09162b;
+      --navy-900: #0f2342;
+      --navy-800: #16325c;
+      --navy-700: #1e4278;
+      --gold-600: #9f7932;
+      --gold-500: #b8924a;
+      --gold-100: #faf4e6;
+      --bg-canvas: #f5f7fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --info: #1d4ed8;
+      --info-bg: #eff6ff;
+      --radius: 6px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--navy-700); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-500);
+      outline-offset: 2px;
+    }
+
+    .mono, .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Persistent Non-Production Demo Banner */
+    .demo-banner {
+      background: #451a03;
+      color: #fef3c7;
+      border-bottom: 2px solid #d97706;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .demo-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .demo-tag {
+      background: #d97706;
+      color: #1c0f02;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .demo-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-subtle); border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .btn-primary {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+    }
+
+    .btn-gold {
+      background: var(--gold-500);
+      border-color: var(--gold-500);
+      color: #ffffff;
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-600);
+      border-color: var(--gold-600);
+    }
+
+    .btn-danger {
+      background: #fff;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-bg); }
+
+    .btn-banner {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fef3c7;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    .btn-banner:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #fcd34d;
+      text-decoration: none;
+    }
+
+    /* Unauthenticated Sign-In Layout */
+    .auth-screen {
+      min-height: calc(100vh - 40px);
+      display: grid;
+      grid-template-columns: minmax(340px, 440px) minmax(340px, 680px);
+      gap: 24px;
+      align-items: start;
+      justify-content: center;
+      padding: 36px 24px 48px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .panel-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-900);
+      letter-spacing: -0.01em;
+    }
+
+    .panel-body { padding: 18px; }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      background: var(--navy-900);
+      border: 1px solid var(--gold-500);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: #ffffff;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(15, 35, 66, 0.12);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+    }
+    .password-wrap .form-control { padding-right: 64px; }
+    .password-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .alert {
+      padding: 10px 13px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .alert-danger { background: var(--danger-bg); border-color: #fecaca; color: var(--danger); }
+    .alert-ok { background: var(--ok-bg); border-color: #bbf7d0; color: var(--ok); }
+    .alert-info { background: var(--info-bg); border-color: #bfdbfe; color: var(--info); }
+    .alert-warn { background: var(--warn-bg); border-color: #fde68a; color: var(--warn); }
+
+    /* Zero-pill crisp inline status indicators */
+    .status-marker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .status-marker::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .tone-ok { color: var(--ok); }
+    .tone-warn { color: var(--warn); }
+    .tone-danger { color: var(--danger); }
+    .tone-info { color: var(--info); }
+    .tone-muted { color: var(--ink-subtle); }
+
+    /* Authenticated Portal App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      min-height: calc(100vh - 40px);
+    }
+
+    .sidebar {
+      background: var(--navy-950);
+      color: #e2e8f0;
+      border-right: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 12px;
+    }
+
+    .sidebar-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      padding: 10px 10px 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      margin-bottom: 2px;
+    }
+
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .nav-btn.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 var(--gold-500);
+    }
+
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 6px 10px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .role-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 6px;
+      background: var(--gold-100);
+      border: 1px solid #e2c98d;
+      border-radius: 5px;
+    }
+    .role-switcher select {
+      border: 0;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy-900);
+      padding: 3px 4px;
+      cursor: pointer;
+    }
+
+    .content-area {
+      padding: 20px 22px 40px;
+      max-width: 1320px;
+      width: 100%;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+    }
+
+    .page-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-subtle);
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-meta { font-size: 12px; color: var(--ink-muted); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 9px 12px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fafbfd; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .grid-aside {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-bar .form-control { width: auto; min-width: 150px; padding: 6px 10px; font-size: 12.5px; }
+
+    .notif-popover {
+      position: relative;
+    }
+    .notif-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 340px;
+      max-height: 380px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      z-index: 50;
+      padding: 10px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .auth-screen { grid-template-columns: 1fr; padding: 20px 14px; }
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 40px;
+        bottom: 0;
+        width: 260px;
+        z-index: 55;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-aside { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-banner" role="banner">
+    <div class="demo-banner-left">
+      <span class="demo-tag">DEMO — NOT PRODUCTION</span>
+      <span>Isolated Interactive Portal Preview &middot; Uses <span class="mono">.demo@</span> accounts &amp; <span class="mono">[SAMPLE]</span> data only</span>
+    </div>
+    <div class="demo-banner-actions">
+      <button type="button" class="btn btn-banner" id="resetDemoBtn">Reset Demo Data</button>
+      <a class="btn btn-banner" href="/">Main Website</a>
+      <a class="btn btn-banner" href="/portal">Consultation Ledger</a>
+      <a class="btn btn-banner" href="https://portal.mwangiwangonduandassociates.co.ke/login.php" target="_blank" rel="noopener noreferrer">Production Login Target &rarr;</a>
+    </div>
+  </header>
+
+  <div id="globalToast" class="hidden" style="position:fixed;bottom:18px;right:18px;z-index:70;max-width:420px;"></div>
+
+  <!-- UNAUTHENTICATED VIEW -->
+  <main id="authScreen" class="auth-screen">
+    <section class="panel" aria-labelledby="loginTitle">
+      <div class="panel-body">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">MWA</div>
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold-600);">Mwangi Wangondu &amp; Associates</div>
+            <h1 id="loginTitle" style="margin:0;font-size:20px;color:var(--navy-900);letter-spacing:-0.02em;">Employee Portal</h1>
+          </div>
+        </div>
+
+        <div class="alert alert-warn" style="font-size:12.5px;">
+          <strong>Demo Mode Notice:</strong> You are signing into the Express interactive demo preview backed strictly by <span class="mono">data/demo-portal.json</span>. Live cPanel/MySQL records are untouched.
+        </div>
+
+        <div id="loginError" class="alert alert-danger hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Corporate Demo Email</label>
+            <input class="form-control" type="email" id="loginEmail" name="email" autocomplete="username" placeholder="e.g. admin.demo@mwangiwangonduandassociates.co.ke" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Temporary Demo Passcode</label>
+            <div class="password-wrap">
+              <input class="form-control mono" type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter or click Fill from vault" required>
+              <button type="button" class="password-toggle" id="toggleLoginPw">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%;padding:9px 14px;">Sign In to Employee Portal</button>
+        </form>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-subtle);">
+          <strong>IT Support &amp; Account Assistance:</strong><br>
+          Email: <a href="mailto:admin@mwangiwangonduandassociates.co.ke">admin@mwangiwangonduandassociates.co.ke</a> &middot; Tel: <span class="mono">+254 723606653</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="vaultTitle">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="vaultTitle">Interactive 6-Role Demo Credential Vault</h2>
+          <div style="font-size:12px;color:var(--ink-subtle);">Runtime-generated passcodes (regenerated on every Reset). Test real authentication or launch any role directly.</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Role &amp; Department</th>
+              <th>Demo Account</th>
+              <th>Runtime Passcode</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="vaultTableBody">
+            <tr><td colspan="5" style="color:var(--ink-subtle);">Loading demo accounts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED PORTAL SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="portalSidebar" aria-label="Portal Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" style="width:34px;height:34px;font-size:12px;">MWA</div>
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">MWA Employee Portal</div>
+          <div style="font-size:11px;color:#fcd34d;" id="sidebarRoleLabel">Demo Role</div>
+        </div>
+      </div>
+      <nav id="sidebarNav" style="flex:1;overflow-y:auto;"></nav>
+      <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:11.5px;color:#94a3b8;">
+        <div>Production Target:</div>
+        <a href="https://portal.mwangiwangonduandassociates.co.ke/login.php" target="_blank" rel="noopener noreferrer" style="color:#cbd5e1;word-break:break-all;">portal.mwangiwangonduandassociates.co.ke</a>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn btn-sm mobile-menu-btn" id="mobileMenuBtn">Menu</button>
+          <div>
+            <div style="font-size:11px;color:var(--ink-subtle);text-transform:uppercase;letter-spacing:0.05em;">MWA Portal Demo / <span id="breadcrumbSection">Dashboard</span></div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--navy-900);" id="currentUserHeadline">—</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="role-switcher" title="Switch across all 6 staff roles in the demo">
+            <label for="quickRoleSelect" style="font-size:11px;font-weight:700;color:var(--navy-900);text-transform:uppercase;">Switch Role:</label>
+            <select id="quickRoleSelect"></select>
+            <button type="button" class="btn btn-primary btn-sm" id="quickRoleGoBtn">Go</button>
+          </div>
+
+          <button type="button" class="btn btn-sm" id="rbacProbeBtn" title="Test real server-side HTTP 403 / 200 enforcement for the current role">Run RBAC Probe</button>
+
+          <div class="notif-popover">
+            <button type="button" class="btn btn-sm" id="notifToggleBtn">Alerts <span class="mono" id="notifBadge">(0)</span></button>
+            <div class="notif-dropdown hidden" id="notifDropdown"></div>
+          </div>
+
+          <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Sign Out</button>
+        </div>
+      </header>
+
+      <div id="rbacProbeBanner" class="hidden" style="margin:12px 22px 0;"></div>
+
+      <main class="content-area" id="mainWorkspace"></main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mwa_demo_portal_token_v1';
+      let authToken = localStorage.getItem(STORAGE_KEY) || '';
+      let bootstrapData = { accounts: [] };
+      let workspace = null;
+      let activeView = 'dashboard';
+      let taskSearch = '';
+      let taskStatusFilter = 'All';
+      let docCategoryFilter = 'All';
+      let dirSearch = '';
+
+      const $ = (id) => document.getElementById(id);
+
+      function esc(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        try {
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return esc(iso);
+          return d.toISOString().slice(0, 10);
+        } catch {
+          return esc(iso);
+        }
+      }
+
+      function fmtDateTime(iso) {
+        if (!iso) return '—';
+        try {
+          const d = new Date(iso);
+          return d.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+        } catch {
+          return esc(iso);
+        }
+      }
+
+      function fmtBytes(bytes) {
+        const n = Number(bytes || 0);
+        if (n < 1024) return n + ' B';
+        if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+        return (n / 1048576).toFixed(2) + ' MB';
+      }
+
+      function statusTone(status) {
+        const s = String(status || '').toLowerCase();
+        if (['active', 'completed', 'resolved', 'closed'].includes(s)) return 'tone-ok';
+        if (['in progress', 'under review', 'pending'].includes(s)) return 'tone-info';
+        if (['pending_activation', 'maintenance', 'open'].includes(s)) return 'tone-warn';
+        if (['overdue', 'inactive', 'retired', 'urgent'].includes(s)) return 'tone-danger';
+        return 'tone-muted';
+      }
+
+      function showToast(msg, kind = 'ok') {
+        const el = $('globalToast');
+        const cls = kind === 'danger' ? 'alert-danger' : (kind === 'warn' ? 'alert-warn' : 'alert-ok');
+        el.className = 'alert ' + cls;
+        el.style.boxShadow = '0 10px 24px rgba(15,23,42,0.16)';
+        el.textContent = msg;
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => { el.className = 'hidden'; }, 4200);
+      }
+
+      async function api(url, opts = {}) {
+        const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+        if (authToken) headers.Authorization = 'Bearer ' + authToken;
+        const res = await fetch(url, Object.assign({}, opts, { headers }));
+        let data = null;
+        try { data = await res.json(); } catch { data = null; }
+        if (!res.ok) {
+          const err = new Error((data && data.error) || ('Request failed with HTTP ' + res.status));
+          err.status = res.status;
+          err.payload = data;
+          throw err;
+        }
+        return data;
+      }
+
+      function hasPerm(perm) {
+        return Boolean(workspace && Array.isArray(workspace.permissions) && workspace.permissions.includes(perm));
+      }
+
+      async function loadBootstrap() {
+        bootstrapData = await api('/api/demo/bootstrap');
+        renderVault();
+        renderRoleSelect();
+      }
+
+      function renderVault() {
+        const body = $('vaultTableBody');
+        const accounts = bootstrapData.accounts || [];
+        if (!accounts.length) {
+          body.innerHTML = '<tr><td colspan="5">No demo accounts available. Click Reset Demo Data.</td></tr>';
+          return;
+        }
+        body.innerHTML = accounts.map((acc) => {
+          const canEnter = acc.status === 'active';
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:700;color:var(--navy-900);">${esc(acc.roleName)}</div>
+                <div style="font-size:12px;color:var(--ink-subtle);">${esc(acc.deptName)}</div>
+              </td>
+              <td class="mono" style="font-size:12px;">${esc(acc.email)}</td>
+              <td class="mono" style="font-size:12px;">${acc.demoPasscode ? esc(acc.demoPasscode) : '<span style="color:var(--ink-subtle)">None</span>'}</td>
+              <td><span class="status-marker ${statusTone(acc.status)}">${esc(acc.status)}</span></td>
+              <td>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-sm" data-fill-email="${esc(acc.email)}" data-fill-pass="${esc(acc.demoPasscode || '')}">Fill</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-enter-email="${esc(acc.email)}" ${canEnter ? '' : 'disabled'}>Enter</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderRoleSelect() {
+        const sel = $('quickRoleSelect');
+        const accounts = bootstrapData.accounts || [];
+        const currEmail = workspace && workspace.currentUser ? workspace.currentUser.email : '';
+        sel.innerHTML = accounts.map((a) => `
+          <option value="${esc(a.email)}" ${a.email === currEmail ? 'selected' : ''}>
+            ${esc(a.roleName)} (${esc(a.status)})
+          </option>
+        `).join('');
+      }
+
+      async function loadWorkspace(preferredView) {
+        if (!authToken) {
+          showAuthScreen();
+          return;
+        }
+        try {
+          workspace = await api('/api/demo/workspace');
+          if (preferredView) activeView = preferredView;
+          showAppShell();
+          renderRoleSelect();
+          renderSidebar();
+          renderNotifications();
+          renderActiveView();
+        } catch (err) {
+          authToken = '';
+          localStorage.removeItem(STORAGE_KEY);
+          workspace = null;
+          showAuthScreen();
+        }
+      }
+
+      function showAuthScreen() {
+        $('authScreen').classList.remove('hidden');
+        $('appShell').classList.add('hidden');
+        $('rbacProbeBanner').classList.add('hidden');
+      }
+
+      function showAppShell() {
+        $('authScreen').classList.add('hidden');
+        $('appShell').classList.remove('hidden');
+        const u = workspace.currentUser;
+        $('sidebarRoleLabel').textContent = u.roleName;
+        $('currentUserHeadline').textContent = `${u.fullName} · ${u.deptName} (${u.roleName})`;
+      }
+
+      function getNavSections() {
+        const openTasks = (workspace.tasks || []).filter((t) => t.status !== 'Completed').length;
+        const openTickets = (workspace.tickets || []).filter((t) => t.status === 'Open' || t.status === 'In Progress').length;
+
+        const main = [{ id: 'dashboard', label: 'Dashboard Overview' }];
+        if (hasPerm('view_executive_overview')) main.push({ id: 'executive', label: 'Executive Overview' });
+        if (hasPerm('view_audit_workspace')) main.push({ id: 'dept_audit', label: 'Audit & Assurance' });
+        if (hasPerm('view_tax_workspace')) main.push({ id: 'dept_tax', label: 'Tax Advisory' });
+        if (hasPerm('view_it_workspace')) main.push({ id: 'dept_it', label: 'IT Operations Desk', count: openTickets || '' });
+        if (hasPerm('view_marketing_workspace')) main.push({ id: 'dept_marketing', label: 'Marketing & Relations' });
+
+        const collab = [
+          { id: 'tasks', label: 'Tasks & Deliverables', count: openTasks || '' },
+          { id: 'documents', label: 'Protected Documents', count: (workspace.documents || []).length },
+          { id: 'announcements', label: 'Announcements' },
+          { id: 'directory', label: 'Employee Directory' },
+          { id: 'profile', label: 'My Profile & IT Support' }
+        ];
+
+        const admin = [];
+        if (workspace.currentUser.roleSlug === 'system_admin') {
+          admin.push(
+            { id: 'admin_employees', label: 'Manage Employees' },
+            { id: 'admin_departments', label: 'Departments' },
+            { id: 'admin_settings', label: 'System & SMTP Settings' },
+            { id: 'admin_logs', label: 'Activity & RBAC Logs' }
+          );
+        }
+
+        return { main, collab, admin };
+      }
+
+      function renderSidebar() {
+        const { main, collab, admin } = getNavSections();
+        const allIds = [...main, ...collab, ...admin].map((x) => x.id);
+        if (!allIds.includes(activeView)) activeView = 'dashboard';
+
+        const renderGroup = (title, items) => {
+          if (!items.length) return '';
+          return `
+            <div class="sidebar-section-label">${esc(title)}</div>
+            ${items.map((item) => `
+              <button type="button" class="nav-btn ${activeView === item.id ? 'active' : ''}" data-nav="${esc(item.id)}">
+                <span>${esc(item.label)}</span>
+                ${item.count !== undefined && item.count !== '' ? `<span class="nav-count">${esc(item.count)}</span>` : ''}
+              </button>
+            `).join('')}
+          `;
+        };
+
+        $('sidebarNav').innerHTML =
+          renderGroup('Workspaces', main) +
+          renderGroup('Operations', collab) +
+          renderGroup('System Administration', admin);
+
+        const activeItem = [...main, ...collab, ...admin].find((x) => x.id === activeView);
+        $('breadcrumbSection').textContent = activeItem ? activeItem.label : 'Dashboard';
+      }
+
+      function renderNotifications() {
+        const list = workspace.notifications || [];
+        const unread = list.filter((n) => !n.isRead).length;
+        $('notifBadge').textContent = `(${unread})`;
+
+        if (!list.length) {
+          $('notifDropdown').innerHTML = '<div style="padding:10px;color:var(--ink-subtle);font-size:12.5px;">No portal notifications.</div>';
+          return;
+        }
+        $('notifDropdown').innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 4px 8px;border-bottom:1px solid var(--border);margin-bottom:6px;">
+            <strong style="font-size:12.5px;">Notifications</strong>
+            <button type="button" class="btn btn-sm" id="markAllReadBtn">Mark all read</button>
+          </div>
+          ${list.map((n) => `
+            <div style="padding:8px;border-radius:4px;background:${n.isRead ? '#fff' : '#eff6ff'};border:1px solid var(--border);margin-bottom:6px;">
+              <div style="font-size:12.5px;font-weight:700;color:var(--navy-900);">${esc(n.title)}</div>
+              <div style="font-size:12px;color:var(--ink-muted);">${esc(n.message)}</div>
+              <div class="mono" style="font-size:11px;color:var(--ink-subtle);margin-top:3px;">${fmtDateTime(n.createdAt)}</div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      function renderActiveView() {
+        const el = $('mainWorkspace');
+        if (activeView === 'dashboard') el.innerHTML = viewDashboard();
+        else if (activeView === 'executive') el.innerHTML = viewExecutive();
+        else if (activeView.startsWith('dept_')) el.innerHTML = viewDepartment(activeView.replace('dept_', ''));
+        else if (activeView === 'tasks') el.innerHTML = viewTasks();
+        else if (activeView === 'documents') el.innerHTML = viewDocuments();
+        else if (activeView === 'announcements') el.innerHTML = viewAnnouncements();
+        else if (activeView === 'directory') el.innerHTML = viewDirectory();
+        else if (activeView === 'profile') el.innerHTML = viewProfile();
+        else if (activeView === 'admin_employees') el.innerHTML = viewAdminEmployees();
+        else if (activeView === 'admin_departments') el.innerHTML = viewAdminDepartments();
+        else if (activeView === 'admin_settings') el.innerHTML = viewAdminSettings();
+        else if (activeView === 'admin_logs') el.innerHTML = viewAdminLogs();
+      }
+
+      function viewDashboard() {
+        const u = workspace.currentUser;
+        const tasks = workspace.tasks || [];
+        const docs = workspace.documents || [];
+        const anns = workspace.announcements || [];
+        const openCount = tasks.filter((t) => t.status !== 'Completed').length;
+        const overdueCount = tasks.filter((t) => t.status === 'Overdue').length;
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1>Welcome, ${esc(u.fullName)}</h1>
+              <p class="page-sub">${esc(u.jobTitle)} &middot; ${esc(u.deptName)} &middot; Access Role: <strong>${esc(u.roleName)}</strong></p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" data-nav="tasks">+ Manage Tasks</button>
+              <button type="button" class="btn btn-sm" data-nav="documents">Document Library</button>
+              ${u.roleSlug === 'system_admin' ? '<button type="button" class="btn btn-gold btn-sm" data-nav="admin_employees">Manage Employees</button>' : ''}
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Visible Open Tasks</div>
+              <div class="kpi-value">${openCount}</div>
+              <div class="kpi-meta">${tasks.length} total scoped tasks</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Overdue Attention</div>
+              <div class="kpi-value" style="color:${overdueCount ? 'var(--danger)' : 'var(--ok)'}">${overdueCount}</div>
+              <div class="kpi-meta">Scoped deliverables past due</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Accessible Documents</div>
+              <div class="kpi-value">${docs.length}</div>
+              <div class="kpi-meta">Protected by RBAC download gate</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active Announcements</div>
+              <div class="kpi-value">${anns.length}</div>
+              <div class="kpi-meta">Firm &amp; department notices</div>
+            </div>
+          </div>
+
+          <div class="grid-aside">
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Priority Tasks in Scope</h2>
+                <button type="button" class="btn btn-sm" data-nav="tasks">Open Full Board &rarr;</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Task Title</th>
+                      <th>Department</th>
+                      <th>Due</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${tasks.slice(0, 6).map((t) => `
+                      <tr>
+                        <td>
+                          <div style="font-weight:600;color:var(--navy-900);">${esc(t.title)}</div>
+                          <div style="font-size:12px;color:var(--ink-subtle);">${esc(t.category)} &middot; Priority: ${esc(t.priority)}</div>
+                        </td>
+                        <td>${esc(t.departmentName)}</td>
+                        <td class="mono">${fmtDate(t.dueDate)}</td>
+                        <td><span class="status-marker ${statusTone(t.status)}">${esc(t.status)}</span></td>
+                      </tr>
+                    `).join('') || '<tr><td colspan="4">No tasks currently visible for this department.</td></tr>'}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Latest Firm Notices</h2>
+                <button type="button" class="btn btn-sm" data-nav="announcements">All Notices &rarr;</button>
+              </div>
+              <div class="panel-body">
+                ${anns.slice(0, 3).map((a) => `
+                  <div style="padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border);">
+                    <div style="font-size:11px;font-weight:700;color:var(--gold-600);text-transform:uppercase;">${esc(a.category)} ${a.isPinned ? '&middot; PINNED' : ''}</div>
+                    <div style="font-weight:700;color:var(--navy-900);margin:2px 0;">${esc(a.title)}</div>
+                    <div style="font-size:12.5px;color:var(--ink-muted);">${esc(a.body)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function viewExecutive() {
+        const depts = workspace.departments || [];
+        const totalOpen = depts.reduce((s, d) => s + Number(d.openTasks || 0), 0);
+        const totalOverdue = depts.reduce((s, d) => s + Number(d.overdueTasks || 0), 0);
+        const totalStaff = depts.reduce((s, d) => s + Number(d.staffCount || 0), 0);
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1>Executive Practice Overview</h1>
+              <p class="page-sub">Firm-wide cross-departmental operational visibility for Managing Partner / Executive &amp; System Admin.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Active Staff</div><div class="kpi-value">${totalStaff}</div><div class="kpi-meta">Across ${depts.length} departments</div></div>
+            <div class="kpi-card"><div class="kpi-label">Firm Open Tasks</div><div class="kpi-value">${totalOpen}</div><div class="kpi-meta">All active engagements</div></div>
+            <div class="kpi-card"><div class="kpi-label">Firm Overdue</div><div class="kpi-value" style="color:${totalOverdue ? 'var(--danger)' : 'var(--ok)'}">${totalOverdue}</div><div class="kpi-meta">Partner follow-up required</div></div>
+            <div class="kpi-card"><div class="kpi-label">Protected Documents</div><div class="kpi-value">${(workspace.documents || []).length}</div><div class="kpi-meta">Includes Restricted Executive files</div></div>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Departmental Workload &amp; Compliance Matrix</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Department</th>
+                    <th>Active Staff</th>
+                    <th>Open Tasks</th>
+                    <th>Overdue</th>
+                    <th>Completed</th>
+                    <th>Workspace Link</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${depts.map((d) => {
+                    const wsMap = { audit: 'dept_audit', tax: 'dept_tax', it: 'dept_it', marketing: 'dept_marketing' };
+                    return `
+                      <tr>
+                        <td>
+                          <div style="font-weight:700;color:var(--navy-900);">${esc(d.name)}</div>
+                          <div style="font-size:12px;color:var(--ink-subtle);">${esc(d.description)}</div>
+                        </td>
+                        <td class="mono">${d.staffCount}</td>
+                        <td class="mono">${d.openTasks}</td>
+                        <td class="mono" style="color:${d.overdueTasks ? 'var(--danger)' : 'inherit'};font-weight:700;">${d.overdueTasks}</td>
+                        <td class="mono">${d.completedTasks}</td>
+                        <td>${wsMap[d.slug] ? `<button type="button" class="btn btn-sm" data-nav="${wsMap[d.slug]}">Open Workspace</button>` : '<span style="color:var(--ink-subtle);font-size:12px;">Governance</span>'}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      function viewDepartment(slug) {
+        const dept = (workspace.departments || []).find((d) => d.slug === slug);
+        if (!dept) return '<div class="alert alert-danger">Department workspace not found.</div>';
+        const deptTasks = (workspace.tasks || []).filter((t) => Number(t.departmentId) === Number(dept.id));
+        const deptDocs = (workspace.documents || []).filter((doc) => Number(doc.departmentId) === Number(dept.id) || doc.visibility === 'company');
+
+        let extraItHtml = '';
+        if (slug === 'it') {
+          const tickets = workspace.tickets || [];
+          const assets = workspace.assets || [];
+          const nonSysAdmins = (workspace.directory || []).filter((u) => u.roleSlug !== 'system_admin');
+          const canManageIt = hasPerm('manage_support_tickets');
+
+          extraItHtml = `
+            <div class="grid-2" style="margin-top:18px;">
+              <section class="panel">
+                <div class="panel-head"><h2 class="panel-title">IT Support Ticket Queue</h2></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Ticket</th><th>Requester</th><th>Status</th><th>Update</th></tr></thead>
+                    <tbody>
+                      ${tickets.map((tk) => `
+                        <tr>
+                          <td>
+                            <div class="mono" style="font-size:11.5px;color:var(--navy-700);font-weight:700;">${esc(tk.ticketRef)}</div>
+                            <div style="font-weight:600;">${esc(tk.subject)}</div>
+                            <div style="font-size:12px;color:var(--ink-subtle);">${esc(tk.description)}</div>
+                            ${tk.resolutionNotes ? `<div style="font-size:12px;color:var(--ok);margin-top:4px;">Note: ${esc(tk.resolutionNotes)}</div>` : ''}
+                          </td>
+                          <td>${esc(tk.requesterName)}<div style="font-size:11.5px;color:var(--ink-subtle);">${esc(tk.priority)}</div></td>
+                          <td><span class="status-marker ${statusTone(tk.status)}">${esc(tk.status)}</span></td>
+                          <td>
+                            ${canManageIt ? `
+                              <div style="display:flex;flex-direction:column;gap:5px;">
+                                <select class="form-control" style="padding:4px 6px;font-size:12px;" data-ticket-status="${tk.id}">
+                                  ${['Open', 'In Progress', 'Resolved', 'Closed'].map((st) => `<option ${tk.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                                </select>
+                                <button type="button" class="btn btn-sm btn-primary" data-save-ticket="${tk.id}">Save</button>
+                              </div>
+                            ` : '<span style="font-size:12px;color:var(--ink-subtle);">Read Only</span>'}
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head"><h2 class="panel-title">IT Asset Register</h2></div>
+                <div class="panel-body">
+                  ${canManageIt ? `
+                    <form id="newAssetForm" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+                      <input class="form-control" name="assetTag" placeholder="Asset Tag (e.g. MWA-LPT-099)" required>
+                      <input class="form-control" name="assetName" placeholder="Device / System Name" required>
+                      <select class="form-control" name="assetType">
+                        <option>Laptop</option><option>Server / Domain</option><option>Software License</option><option>Network Gear</option>
+                      </select>
+                      <input class="form-control" name="departmentName" placeholder="Assigned Department" value="Information Technology">
+                      <button type="submit" class="btn btn-primary btn-sm" style="grid-column:span 2;">Register IT Asset</button>
+                    </form>
+                  ` : ''}
+                  <div class="table-wrap">
+                    <table>
+                      <thead><tr><th>Tag &amp; Asset</th><th>Department</th><th>Status</th></tr></thead>
+                      <tbody>
+                        ${assets.map((a) => `
+                          <tr>
+                            <td><div class="mono" style="font-weight:700;font-size:12px;">${esc(a.assetTag)}</div><div>${esc(a.assetName)}</div></td>
+                            <td>${esc(a.departmentName)}<div style="font-size:11.5px;color:var(--ink-subtle);">${esc(a.assetType)}</div></td>
+                            <td><span class="status-marker ${statusTone(a.status)}">${esc(a.status)}</span></td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            ${hasPerm('assist_user_accounts') ? `
+              <section class="panel" style="margin-top:18px;">
+                <div class="panel-head"><h2 class="panel-title">Staff Account Recovery Desk (IT Officer Boundary: Excludes System Administrators)</h2></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Staff Member</th><th>Role</th><th>Status</th><th>IT Password Assistance</th></tr></thead>
+                    <tbody>
+                      ${nonSysAdmins.map((u) => `
+                        <tr>
+                          <td><strong>${esc(u.fullName)}</strong><div class="mono" style="font-size:12px;color:var(--ink-subtle);">${esc(u.email)}</div></td>
+                          <td>${esc(u.roleName)}</td>
+                          <td><span class="status-marker ${statusTone(u.status)}">${esc(u.status)}</span></td>
+                          <td><button type="button" class="btn btn-sm" data-reset-user-pw="${u.id}">Issue Runtime Temp Passcode</button></td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ` : ''}
+          `;
+        }
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1>${esc(dept.name)} Workspace</h1>
+              <p class="page-sub">${esc(dept.description)}</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-nav="tasks">+ New Departmental Task</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Active Staff</div><div class="kpi-value">${dept.staffCount}</div><div class="kpi-meta">${esc(dept.name)}</div></div>
+            <div class="kpi-card"><div class="kpi-label">Open Tasks</div><div class="kpi-value">${dept.openTasks}</div><div class="kpi-meta">Scoped deliverables</div></div>
+            <div class="kpi-card"><div class="kpi-label">Overdue</div><div class="kpi-value" style="color:${dept.overdueTasks ? 'var(--danger)' : 'var(--ok)'}">${dept.overdueTasks}</div><div class="kpi-meta">Needs immediate review</div></div>
+            <div class="kpi-card"><div class="kpi-label">Dept &amp; Shared Docs</div><div class="kpi-value">${deptDocs.length}</div><div class="kpi-meta">Available to team</div></div>
+          </div>
+
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">${esc(dept.name)} Task Register</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Task</th><th>Category &amp; Priority</th><th>Due</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${deptTasks.map((t) => `
+                    <tr>
+                      <td><strong>${esc(t.title)}</strong><div style="font-size:12px;color:var(--ink-subtle);">${esc(t.description)}</div></td>
+                      <td>${esc(t.category)} &middot; <strong>${esc(t.priority)}</strong></td>
+                      <td class="mono">${fmtDate(t.dueDate)}</td>
+                      <td><span class="status-marker ${statusTone(t.status)}">${esc(t.status)}</span></td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="4">No tasks assigned to this department yet.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </section>
+          ${extraItHtml}
+        `;
+      }
+
+      function viewTasks() {
+        const u = workspace.currentUser;
+        const canSelectDept = u.roleSlug === 'system_admin' || u.roleSlug === 'ceo';
+        const filtered = (workspace.tasks || []).filter((t) => {
+          const matchStatus = taskStatusFilter === 'All' || t.status === taskStatusFilter;
+          const q = taskSearch.trim().toLowerCase();
+          const matchQ = !q || t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || t.departmentName.toLowerCase().includes(q);
+          return matchStatus && matchQ;
+        });
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1>Tasks &amp; Engagement Deliverables</h1>
+              <p class="page-sub">Create tasks, update workflow status, log notes, and verify deletion permissions.</p>
+            </div>
+            <div class="filter-bar">
+              <input class="form-control" id="taskSearchInput" placeholder="Search tasks..." value="${esc(taskSearch)}">
+              <select class="form-control" id="taskStatusSelect">
+                ${['All', 'Pending', 'In Progress', 'Under Review', 'Completed', 'Overdue'].map((s) => `<option ${taskStatusFilter === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-aside">
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Task Ledger (${filtered.length})</h2></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Task Details &amp; Notes</th>
+                      <th>Department</th>
+                      <th>Status &amp; Progress Note</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${filtered.map((t) => {
+                      const canDel = hasPerm('manage_all_tasks') || Number(t.createdBy) === Number(u.id);
+                      return `
+                        <tr>
+                          <td>
+                            <div style="font-weight:700;color:var(--navy-900);">${esc(t.title)}</div>
+                            <div style="font-size:12px;color:var(--ink-muted);margin:2px 0;">${esc(t.description)}</div>
+                            <div style="font-size:11.5px;color:var(--ink-subtle);">Priority: <strong>${esc(t.priority)}</strong> &middot; Due <span class="mono">${fmtDate(t.dueDate)}</span></div>
+                            ${(t.notes || []).length ? `<div style="margin-top:6px;padding:6px 8px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:4px;font-size:11.5px;">${t.notes.map((n) => `<div><strong>${esc(n.authorName)}:</strong> ${esc(n.text)}</div>`).join('')}</div>` : ''}
+                          </td>
+                          <td>${esc(t.departmentName)}</td>
+                          <td>
+                            <select class="form-control" style="font-size:12px;padding:4px 6px;margin-bottom:6px;" data-task-status="${t.id}">
+                              ${['Pending', 'In Progress', 'Under Review', 'Completed', 'Overdue'].map((st) => `<option ${t.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                            </select>
+                            <input class="form-control" style="font-size:12px;padding:4px 6px;" placeholder="Optional progress note..." data-task-note="${t.id}">
+                          </td>
+                          <td>
+                            <div style="display:flex;flex-direction:column;gap:5px;">
+                              <button type="button" class="btn btn-primary btn-sm" data-save-task="${t.id}">Update</button>
+                              ${canDel ? `<button type="button" class="btn btn-danger btn-sm" data-del-task="${t.id}">Delete</button>` : ''}
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('') || '<tr><td colspan="4">No matching tasks found.</td></tr>'}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Create New Task</h2></div>
+              <div class="panel-body">
+                <form id="createTaskForm">
+                  <div class="form-group">
+                    <label class="form-label">Task Title</label>
+                    <input class="form-control" name="title" placeholder="e.g. Review NSSF / SHIF Compliance Schedule" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" rows="2" placeholder="Deliverable instructions..."></textarea>
+                  </div>
+                  ${canSelectDept ? `
+                    <div class="form-group">
+                      <label class="form-label">Target Department</label>
+                      <select class="form-control" name="departmentId">
+                        ${(workspace.departments || []).map((d) => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}
+                      </select>
+                    </div>
+                  ` : `<div class="form-group"><label class="form-label">Department</label><input class="form-control" value="${esc(u.deptName)}" disabled></div>`}
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="form-group">
+                      <label class="form-label">Priority</label>
+                      <select class="form-control" name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option></select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Due Date</label>
+                      <input class="form-control mono" type="date" name="dueDate">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Assign To</label>
+                    <select class="form-control" name="assigneeId">
+                      ${(workspace.directory || []).map((st) => `<option value="${st.id}" ${st.id === u.id ? 'selected' : ''}>${esc(st.fullName)} (${esc(st.roleName)})</option>`).join('')}
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Create Demo Task</button>
+                </form>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function viewDocuments() {
+        const u = workspace.currentUser;
+        const isExecOrAdmin = u.roleSlug === 'system_admin' || u.roleSlug === 'ceo';
+        const docs = (workspace.documents || []).filter((d) => docCategoryFilter === 'All' || d.category === docCategoryFilter);
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1>Protected Document Library</h1>
+              <p class="page-sub">Documents enforce strict extension allowlists and server-side RBAC on every download request.</p>
+            </div>
+            <div class="filter-bar">
+              <select class="form-control" id="docCategorySelect">
+                ${['All', 'Policy', 'Audit Working Paper', 'Tax Compliance', 'Executive Report', 'General'].map((c) => `<option ${docCategoryFilter === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+              <button type="button" class="btn btn-sm" id="probeRestrictedDocBtn">Test Restricted Doc #3 Download</button>
+            </div>
+          </div>
+
+          <div class="grid-aside">
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Authorized Documents (${docs.length})</h2></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Document &amp; File</th>
+                      <th>Visibility Scope</th>
+                      <th>Size</th>
+                      <th>Download</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${docs.map((d) => `
+                      <tr>
+                        <td>
+                          <div style="font-weight:700;color:var(--navy-900);">${esc(d.title)}</div>
+                          <div class="mono" style="font-size:11.5px;color:var(--ink-subtle);">${esc(d.originalFilename)} &middot; ${esc(d.category)}</div>
+                          <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${esc(d.description)}</div>
+                        </td>
+                        <td><span class="status-marker ${d.visibility === 'restricted' ? 'tone-danger' : (d.visibility === 'department' ? 'tone-info' : 'tone-ok')}">${esc(d.visibility)} (${esc(d.departmentName)})</span></td>
+                        <td class="mono">${fmtBytes(d.fileSize)}</td>
+                        <td><button type="button" class="btn btn-sm btn-primary" data-download-doc="${d.id}">Download</button></td>
+                      </tr>
+                    `).join('') || '<tr><td colspan="4">No authorized documents match this filter.</td></tr>'}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Upload Document Simulation</h2>
+                <button type="button" class="btn btn-danger btn-sm" id="testPhpRejectBtn">Test .php Reject</button>
+              </div>
+              <div class="panel-body">
+                <form id="uploadDocForm">
+                  <div class="form-group">
+                    <label class="form-label">Document Title</label>
+                    <input class="form-control" name="title" placeholder="e.g. Signed Engagement Letter Sample" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Filename (Validates Safe Extension)</label>
+                    <input class="form-control mono" name="filename" value="MWA_Client_Engagement_Sample.pdf" required>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="form-group">
+                      <label class="form-label">Category</label>
+                      <select class="form-control" name="category">
+                        <option>Audit Working Paper</option><option>Tax Compliance</option><option>Policy</option><option>Executive Report</option><option>General</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Visibility</label>
+                      <select class="form-control" name="visibility">
+                        <option value="department">Department Only</option>
+                        <option value="company">Company-Wide</option>
+                        ${isExecOrAdmin ? '<option value="restricted">Restricted (Executive/Admin)</option>' : ''}
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" rows="2" placeholder="Document summary..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Store Protected Document</button>
+                </form>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function viewAnnouncements() {
+        const u = workspace.currentUser;
+        const canGlobal = hasPerm('manage_announcements');
+        const anns = workspace.announcements || [];
+
+        return `
+          <div class="page-header">
+            <div>
+              <h1>Announcements &amp; Internal Notices</h1>
+              <p class="page-sub">Executive/Admin can publish company-wide pinned bulletins; department officers publish within their department.</p>
+            </div>
+          </div>
+
+          <div class="grid-aside">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              ${anns.map((a) => {
+                const canDel = canGlobal || Number(a.createdBy) === Number(u.id);
+                return `
+                  <article class="panel">
+                    <div class="panel-head">
+                      <div>
+                        <span class="status-marker ${a.isPinned ? 'tone-warn' : 'tone-info'}">${esc(a.category)} (${esc(a.departmentName)})</span>
+                        <h3 style="margin:4px 0 0;font-size:15px;color:var(--navy-900);">${esc(a.title)}</h3>
+                      </div>
+                      ${canDel ? `<button type="button" class="btn btn-danger btn-sm" data-del-ann="${a.id}">Delete</button>` : ''}
+                    </div>
+                    <div class="panel-body">
+                      <p style="margin:0 0 10px;color:var(--ink-muted);">${esc(a.body)}</p>
+                      <div style="font-size:11.5px;color:var(--ink-subtle);">Published by <strong>${esc(a.authorName)}</strong> &middot; <span class="mono">${fmtDateTime(a.publishedAt)}</span></div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Publish Notice</h2></div>
+              <div class="panel-body">
+                <form id="createAnnForm">
+                  <div class="form-group">
+                    <label class="form-label">Notice Title</label>
+                    <input class="form-control" name="title" placeholder="Headline..." required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Scope / Category</label>
+                    <select class="form-control" name="category">
+                      ${canGlobal
+                        ? '<option value="Company-Wide">Company-Wide</option><option value="Executive">Executive</option><option value="Compliance">Compliance</option><option value="IT Notice">IT Notice</option><option value="Department">Department</option>'
+                        : `<option value="Department">Department (${esc(u.deptName)})</option>`}
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-control" name="body" rows="4" placeholder="Notice body..." required></textarea>
+                  </div>
+                  ${canGlobal ? `
+                    <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:12px;">
+                      <input type="checkbox" name="isPinned" value="1"> Pin notice to top
+                    </label>
+                  ` : ''}
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Publish Notice</button>
+                </form>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function viewDirectory() {
+        const q = dirSearch.trim().toLowerCase();
+        const staff = (workspace.directory || []).filter((s) =>
+          !q || s.fullName.toLowerCase().includes(q) || s.email.toLowerCase().includes(q) || s.deptName.toLowerCase().includes(q) || s.roleName.toLowerCase().includes(q)
+        );
+        return `
+          <div class="page-header">
+            <div>
+              <h1>Employee Directory</h1>
+              <p class="page-sub">Firm-wide corporate demo staff contacts and department assignments.</p>
+            </div>
+            <input class="form-control" style="max-width:260px;" id="dirSearchInput" placeholder="Filter directory..." value="${esc(dirSearch)}">
+          </div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Staff Member</th><th>Role</th><th>Department</th><th>Email &amp; Ext</th><th>Status</th></tr></thead>
+                <tbody>
+                  ${staff.map((s) => `
+                    <tr>
+                      <td><strong>${esc(s.fullName)}</strong><div style="font-size:12px;color:var(--ink-subtle);">${esc(s.jobTitle)}</div></td>
+                      <td>${esc(s.roleName)}</td>
+                      <td>${esc(s.deptName)}</td>
+                      <td class="mono" style="font-size:12px;">${esc(s.email)}<div style="color:var(--ink-subtle);">Ext ${esc(s.ext)} &middot; ${esc(s.phone)}</div></td>
+                      <td><span class="status-marker ${statusTone(s.status)}">${esc(s.status)}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      function viewProfile() {
+        const u = workspace.currentUser;
+        const myTickets = (workspace.tickets || []).filter((t) => Number(t.requesterId) === Number(u.id));
+        return `
+          <div class="page-header">
+            <div>
+              <h1>My Profile &amp; IT Support Requests</h1>
+              <p class="page-sub">Account details, demo password rotation, and direct IT helpdesk submission.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Account Summary &amp; Password Update</h2></div>
+              <div class="panel-body">
+                <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+                  <div><strong>Name:</strong> ${esc(u.fullName)}</div>
+                  <div><strong>Email:</strong> <span class="mono">${esc(u.email)}</span></div>
+                  <div><strong>Role:</strong> ${esc(u.roleName)} &middot; <strong>Department:</strong> ${esc(u.deptName)}</div>
+                </div>
+                <form id="changePwForm">
+                  <div class="form-group">
+                    <label class="form-label">New Personal Demo Password (10+ chars, upper/lower/number/symbol)</label>
+                    <input class="form-control mono" type="password" name="newPassword" placeholder="Enter strong demo password" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Update Demo Password</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Submit IT Support Ticket</h2></div>
+              <div class="panel-body">
+                <form id="submitTicketForm">
+                  <div class="form-group">
+                    <label class="form-label">Subject</label>
+                    <input class="form-control" name="subject" placeholder="e.g. Webmail Outlook Sync Assistance" required>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="form-group">
+                      <label class="form-label">Category</label>
+                      <select class="form-control" name="category"><option>Email &amp; Webmail</option><option>Account Access</option><option>Portal Issue</option><option>Hardware</option></select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Priority</label>
+                      <select class="form-control" name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option></select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" name="description" rows="2" placeholder="Describe the technical request..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Submit to IT Queue</button>
+                </form>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel" style="margin-top:18px;">
+            <div class="panel-head"><h2 class="panel-title">My Submitted IT Tickets (${myTickets.length})</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Reference</th><th>Subject</th><th>Priority</th><th>Status &amp; IT Notes</th></tr></thead>
+                <tbody>
+                  ${myTickets.map((tk) => `
+                    <tr>
+                      <td class="mono" style="font-weight:700;">${esc(tk.ticketRef)}</td>
+                      <td><strong>${esc(tk.subject)}</strong><div style="font-size:12px;color:var(--ink-subtle);">${esc(tk.description)}</div></td>
+                      <td>${esc(tk.priority)}</td>
+                      <td><span class="status-marker ${statusTone(tk.status)}">${esc(tk.status)}</span>${tk.resolutionNotes ? `<div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">${esc(tk.resolutionNotes)}</div>` : ''}</td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="4">You have not submitted any IT tickets yet.</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      function viewAdminEmployees() {
+        const staff = workspace.directory || [];
+        return `
+          <div class="page-header">
+            <div>
+              <h1>Manage Employees (System Administrator)</h1>
+              <p class="page-sub">Create accounts via one-time activation link (<span class="mono">pending_activation</span>) or runtime temporary passcode, deactivate accounts, and verify login blocks.</p>
+            </div>
+          </div>
+
+          <div class="grid-aside">
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Staff Accounts (${staff.length})</h2></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Employee</th><th>Role &amp; Dept</th><th>Status</th><th>Admin Controls</th></tr></thead>
+                  <tbody>
+                    ${staff.map((s) => `
+                      <tr>
+                        <td><strong>${esc(s.fullName)}</strong><div class="mono" style="font-size:11.5px;color:var(--ink-subtle);">${esc(s.email)}</div></td>
+                        <td>${esc(s.roleName)}<div style="font-size:12px;color:var(--ink-subtle);">${esc(s.deptName)}</div></td>
+                        <td><span class="status-marker ${statusTone(s.status)}">${esc(s.status)}</span></td>
+                        <td>
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            ${s.id !== workspace.currentUser.id && s.status !== 'pending_activation' ? `
+                              <button type="button" class="btn btn-sm" data-toggle-user="${s.id}" data-next-status="${s.status === 'active' ? 'inactive' : 'active'}">
+                                ${s.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                              </button>
+                            ` : ''}
+                            <button type="button" class="btn btn-sm" data-reset-user-pw="${s.id}">Reset Passcode</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Create Staff Account</h2></div>
+              <div class="panel-body">
+                <div id="createdUserResult" class="alert alert-ok hidden"></div>
+                <form id="createEmployeeForm">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input class="form-control" name="fullName" placeholder="e.g. Jane Muthoni" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Corporate Demo Email</label>
+                    <input class="form-control mono" type="email" name="email" placeholder="jane.demo@mwangiwangonduandassociates.co.ke" required>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                    <div class="form-group">
+                      <label class="form-label">Role</label>
+                      <select class="form-control" name="roleSlug">
+                        <option value="audit_officer">Audit Officer</option>
+                        <option value="tax_officer">Tax Officer</option>
+                        <option value="it_admin">IT Officer</option>
+                        <option value="marketing_officer">Marketing Officer</option>
+                        <option value="ceo">CEO / Executive</option>
+                        <option value="system_admin">System Administrator</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Department</label>
+                      <select class="form-control" name="deptId">
+                        ${(workspace.departments || []).map((d) => `<option value="${d.id}">${esc(d.name)}</option>`).join('')}
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Onboarding Mode</label>
+                    <select class="form-control" name="onboardingMode">
+                      <option value="activation_link">Pending Activation (One-Time Activation Link)</option>
+                      <option value="temp_passcode">Active Immediately (Generate Runtime Temp Passcode)</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Create Employee Record</button>
+                </form>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function viewAdminDepartments() {
+        return `
+          <div class="page-header"><div><h1>Departments</h1><p class="page-sub">Organizational units and live workload counts.</p></div></div>
+          <div class="grid-aside">
+            <section class="panel">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Department</th><th>Staff</th><th>Open Tasks</th><th>Completed</th></tr></thead>
+                  <tbody>
+                    ${(workspace.departments || []).map((d) => `
+                      <tr>
+                        <td><strong>${esc(d.name)}</strong><div style="font-size:12px;color:var(--ink-subtle);">${esc(d.description)}</div></td>
+                        <td class="mono">${d.staffCount}</td>
+                        <td class="mono">${d.openTasks}</td>
+                        <td class="mono">${d.completedTasks}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2 class="panel-title">Add Department</h2></div>
+              <div class="panel-body">
+                <form id="createDeptForm">
+                  <div class="form-group"><label class="form-label">Department Name</label><input class="form-control" name="name" placeholder="e.g. Risk & Advisory" required></div>
+                  <div class="form-group"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="2"></textarea></div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">Create Department</button>
+                </form>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function viewAdminSettings() {
+        const s = workspace.settings || {};
+        return `
+          <div class="page-header"><div><h1>System &amp; SMTP Settings</h1><p class="page-sub">Truehost DAS127 Port 587 STARTTLS transport configuration and session policy.</p></div></div>
+          <section class="panel" style="max-width:760px;">
+            <div class="panel-body">
+              <form id="saveSettingsForm">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div class="form-group"><label class="form-label">Firm Name</label><input class="form-control" name="companyName" value="${esc(s.companyName)}"></div>
+                  <div class="form-group"><label class="form-label">Portal Title</label><input class="form-control" name="portalTitle" value="${esc(s.portalTitle)}"></div>
+                  <div class="form-group"><label class="form-label">Session Timeout (Minutes)</label><input class="form-control mono" type="number" name="sessionTimeoutMinutes" value="${esc(s.sessionTimeoutMinutes)}"></div>
+                  <div class="form-group"><label class="form-label">Max Upload Size (MB)</label><input class="form-control mono" type="number" name="maxUploadMb" value="${esc(s.maxUploadMb)}"></div>
+                  <div class="form-group"><label class="form-label">SMTP Host</label><input class="form-control mono" name="smtpHost" value="${esc(s.smtpHost)}"></div>
+                  <div class="form-group"><label class="form-label">SMTP Port &amp; Encryption</label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                      <input class="form-control mono" type="number" name="smtpPort" value="${esc(s.smtpPort)}">
+                      <select class="form-control" name="smtpEncryption">
+                        <option value="tls" ${s.smtpEncryption === 'tls' ? 'selected' : ''}>TLS (STARTTLS)</option>
+                        <option value="ssl" ${s.smtpEncryption === 'ssl' ? 'selected' : ''}>SSL</option>
+                        <option value="none" ${s.smtpEncryption === 'none' ? 'selected' : ''}>None</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group"><label class="form-label">SMTP From Address</label><input class="form-control mono" name="smtpFromEmail" value="${esc(s.smtpFromEmail)}"></div>
+                  <div class="form-group"><label class="form-label">SMTP Username</label><input class="form-control mono" name="smtpUsername" value="${esc(s.smtpUsername)}"></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Demo System Settings</button>
+              </form>
+            </div>
+          </section>
+        `;
+      }
+
+      function viewAdminLogs() {
+        const logs = workspace.activityLogs || [];
+        return `
+          <div class="page-header"><div><h1>System Activity &amp; RBAC Audit Logs</h1><p class="page-sub">Tracks logins, 403 authorization rejections, task/document actions, and user resets.</p></div></div>
+          <section class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
+                <tbody>
+                  ${logs.map((l) => `
+                    <tr>
+                      <td class="mono" style="font-size:11.5px;white-space:nowrap;">${fmtDateTime(l.createdAt)}</td>
+                      <td><strong>${esc(l.actorName)}</strong><div class="mono" style="font-size:11px;color:var(--ink-subtle);">${esc(l.actorEmail)}</div></td>
+                      <td class="mono" style="font-size:12px;color:${String(l.action).includes('denied') || String(l.action).includes('blocked') || String(l.action).includes('failed') ? 'var(--danger)' : 'var(--navy-900)'};font-weight:700;">${esc(l.action)}</td>
+                      <td class="mono" style="font-size:12px;">${esc(l.entityType)}</td>
+                      <td>${esc(l.details)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      // Event Delegation & Handlers
+      $('toggleLoginPw').addEventListener('click', () => {
+        const inp = $('loginPassword');
+        const nextType = inp.type === 'password' ? 'text' : 'password';
+        inp.type = nextType;
+        $('toggleLoginPw').textContent = nextType === 'password' ? 'Show' : 'Hide';
+      });
+
+      $('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = $('loginEmail').value.trim();
+        const password = $('loginPassword').value;
+        const errBox = $('loginError');
+        errBox.classList.add('hidden');
+        if (!email || !password) {
+          errBox.textContent = 'Enter both your corporate demo email and temporary passcode.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        const btn = $('loginSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Signing in...';
+        try {
+          const res = await api('/api/demo/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password })
+          });
+          authToken = res.token;
+          localStorage.setItem(STORAGE_KEY, authToken);
+          await loadWorkspace('dashboard');
+          showToast(`Signed in as ${res.user.fullName} (${res.user.roleName})`);
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Sign In to Employee Portal';
+        }
+      });
+
+      $('vaultTableBody').addEventListener('click', async (e) => {
+        const fillBtn = e.target.closest('[data-fill-email]');
+        if (fillBtn) {
+          $('loginEmail').value = fillBtn.dataset.fillEmail || '';
+          $('loginPassword').value = fillBtn.dataset.fillPass || '';
+          $('loginError').classList.add('hidden');
+          showToast('Credentials filled into Sign In form.');
+          return;
+        }
+        const enterBtn = e.target.closest('[data-enter-email]');
+        if (enterBtn) {
+          enterBtn.disabled = true;
+          try {
+            const res = await api('/api/demo/login', {
+              method: 'POST',
+              body: JSON.stringify({ email: enterBtn.dataset.enterEmail, quickRoleSwitch: true })
+            });
+            authToken = res.token;
+            localStorage.setItem(STORAGE_KEY, authToken);
+            await loadWorkspace('dashboard');
+            showToast(`Entered demo role: ${res.user.roleName}`);
+          } catch (err) {
+            showToast(err.message, 'danger');
+          } finally {
+            enterBtn.disabled = false;
+          }
+        }
+      });
+
+      $('quickRoleGoBtn').addEventListener('click', async () => {
+        const email = $('quickRoleSelect').value;
+        if (!email) return;
+        try {
+          const res = await api('/api/demo/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, quickRoleSwitch: true })
+          });
+          authToken = res.token;
+          localStorage.setItem(STORAGE_KEY, authToken);
+          $('rbacProbeBanner').classList.add('hidden');
+          await loadWorkspace('dashboard');
+          showToast(`Switched active role to ${res.user.roleName}`);
+        } catch (err) {
+          showToast(err.message, 'danger');
+        }
+      });
+
+      $('rbacProbeBtn').addEventListener('click', async () => {
+        const banner = $('rbacProbeBanner');
+        const u = workspace && workspace.currentUser;
+        if (!u) return;
+        let logsResult = '';
+        let logsOk = false;
+        try {
+          await api('/api/demo/admin/logs');
+          logsOk = true;
+          logsResult = 'HTTP 200 Allowed (System Administrator permitted)';
+        } catch (err) {
+          logsResult = `HTTP ${err.status || 403} Blocked (${err.message})`;
+        }
+
+        let docResult = '';
+        try {
+          const dlRes = await fetch('/api/demo/documents/3/download?token=' + encodeURIComponent(authToken));
+          docResult = dlRes.ok
+            ? `HTTP ${dlRes.status} Allowed (Executive/System Admin permitted on Restricted Doc #3)`
+            : `HTTP ${dlRes.status} Blocked (Restricted Executive Doc #3 denied for ${u.roleName})`;
+        } catch (err) {
+          docResult = err.message;
+        }
+
+        banner.className = 'alert ' + (logsOk ? 'alert-ok' : 'alert-info');
+        banner.innerHTML = `<strong>Live Server RBAC Probe (${esc(u.roleName)}):</strong> &bull; <span class="mono">GET /api/demo/admin/logs</span> &rarr; ${esc(logsResult)} &bull; <span class="mono">GET /api/demo/documents/3/download</span> &rarr; ${esc(docResult)}`;
+      });
+
+      $('resetDemoBtn').addEventListener('click', async () => {
+        $('resetDemoBtn').disabled = true;
+        try {
+          await api('/api/demo/reset', { method: 'POST' });
+          authToken = '';
+          localStorage.removeItem(STORAGE_KEY);
+          workspace = null;
+          $('loginEmail').value = '';
+          $('loginPassword').value = '';
+          await loadBootstrap();
+          showAuthScreen();
+          showToast('Demo workspace reset cleanly with fresh runtime passcodes.');
+        } catch (err) {
+          showToast(err.message, 'danger');
+        } finally {
+          $('resetDemoBtn').disabled = false;
+        }
+      });
+
+      $('logoutBtn').addEventListener('click', async () => {
+        try { await api('/api/demo/logout', { method: 'POST' }); } catch {}
+        authToken = '';
+        localStorage.removeItem(STORAGE_KEY);
+        workspace = null;
+        showAuthScreen();
+        await loadBootstrap();
+        showToast('Signed out of interactive demo.');
+      });
+
+      $('mobileMenuBtn').addEventListener('click', () => {
+        $('portalSidebar').classList.toggle('open');
+      });
+
+      $('notifToggleBtn').addEventListener('click', () => {
+        $('notifDropdown').classList.toggle('hidden');
+      });
+
+      $('notifDropdown').addEventListener('click', async (e) => {
+        if (e.target.id === 'markAllReadBtn') {
+          await api('/api/demo/notifications/read', { method: 'POST', body: JSON.stringify({}) });
+          await loadWorkspace();
+          showToast('Notifications marked as read.');
+        }
+      });
+
+      document.addEventListener('click', async (e) => {
+        const navEl = e.target.closest('[data-nav]');
+        if (navEl && workspace) {
+          activeView = navEl.dataset.nav;
+          $('portalSidebar').classList.remove('open');
+          renderSidebar();
+          renderActiveView();
+          return;
+        }
+
+        if (e.target.id === 'testPhpRejectBtn') {
+          try {
+            await api('/api/demo/documents', {
+              method: 'POST',
+              body: JSON.stringify({ title: 'Probe Shell Upload', filename: 'evil.php', category: 'General', visibility: 'department' })
+            });
+          } catch (err) {
+            showToast(`Server blocked .php upload cleanly (${err.message})`, 'ok');
+          }
+          return;
+        }
+
+        if (e.target.id === 'probeRestrictedDocBtn') {
+          const res = await fetch('/api/demo/documents/3/download?token=' + encodeURIComponent(authToken));
+          if (res.ok) {
+            showToast('HTTP 200: Current role (CEO / System Admin) is permitted to download Restricted Doc #3.', 'ok');
+          } else {
+            const payload = await res.json().catch(() => ({}));
+            showToast(`HTTP ${res.status}: ${payload.error || 'Restricted Executive Doc #3 blocked.'}`, 'warn');
+          }
+          await loadWorkspace();
+          return;
+        }
+
+        const dlBtn = e.target.closest('[data-download-doc]');
+        if (dlBtn) {
+          const id = dlBtn.dataset.downloadDoc;
+          const res = await fetch(`/api/demo/documents/${id}/download?token=` + encodeURIComponent(authToken));
+          if (!res.ok) {
+            const p = await res.json().catch(() => ({}));
+            showToast(p.error || 'Download blocked', 'danger');
+            return;
+          }
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `demo-document-${id}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Protected document download authorized and served.');
+          await loadWorkspace();
+          return;
+        }
+
+        const saveTaskBtn = e.target.closest('[data-save-task]');
+        if (saveTaskBtn) {
+          const id = saveTaskBtn.dataset.saveTask;
+          const statusEl = document.querySelector(`[data-task-status="${id}"]`);
+          const noteEl = document.querySelector(`[data-task-note="${id}"]`);
+          try {
+            await api(`/api/demo/tasks/${id}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ status: statusEl.value, note: noteEl ? noteEl.value : '' })
+            });
+            await loadWorkspace();
+            showToast('Task updated.');
+          } catch (err) { showToast(err.message, 'danger'); }
+          return;
+        }
+
+        const delTaskBtn = e.target.closest('[data-del-task]');
+        if (delTaskBtn) {
+          try {
+            await api(`/api/demo/tasks/${delTaskBtn.dataset.delTask}`, { method: 'DELETE' });
+            await loadWorkspace();
+            showToast('Task deleted.');
+          } catch (err) { showToast(err.message, 'danger'); }
+          return;
+        }
+
+        const delAnnBtn = e.target.closest('[data-del-ann]');
+        if (delAnnBtn) {
+          try {
+            await api(`/api/demo/announcements/${delAnnBtn.dataset.delAnn}`, { method: 'DELETE' });
+            await loadWorkspace();
+            showToast('Notice deleted.');
+          } catch (err) { showToast(err.message, 'danger'); }
+          return;
+        }
+
+        const saveTicketBtn = e.target.closest('[data-save-ticket]');
+        if (saveTicketBtn) {
+          const id = saveTicketBtn.dataset.saveTicket;
+          const st = document.querySelector(`[data-ticket-status="${id}"]`).value;
+          try {
+            await api(`/api/demo/tickets/${id}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ status: st, resolutionNotes: `Status updated to ${st} in IT Queue.` })
+            });
+            await loadWorkspace();
+            showToast(`IT Ticket #${id} saved as ${st}.`);
+          } catch (err) { showToast(err.message, 'danger'); }
+          return;
+        }
+
+        const toggleUserBtn = e.target.closest('[data-toggle-user]');
+        if (toggleUserBtn) {
+          try {
+            await api(`/api/demo/users/${toggleUserBtn.dataset.toggleUser}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ action: 'toggle_status', status: toggleUserBtn.dataset.nextStatus })
+            });
+            await loadBootstrap();
+            await loadWorkspace();
+            showToast('Employee account status updated.');
+          } catch (err) { showToast(err.message, 'danger'); }
+          return;
+        }
+
+        const resetPwBtn = e.target.closest('[data-reset-user-pw]');
+        if (resetPwBtn) {
+          try {
+            const res = await api(`/api/demo/users/${resetPwBtn.dataset.resetUserPw}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ action: 'issue_temp_pass' })
+            });
+            await loadBootstrap();
+            await loadWorkspace();
+            showToast(`Temporary passcode for ${res.email}: ${res.tempPasscode}`);
+          } catch (err) { showToast(err.message, 'danger'); }
+        }
+      });
+
+      $('mainWorkspace').addEventListener('input', (e) => {
+        if (e.target.id === 'taskSearchInput') {
+          taskSearch = e.target.value;
+          renderActiveView();
+          const inp = $('taskSearchInput');
+          if (inp) { inp.focus(); inp.setSelectionRange(taskSearch.length, taskSearch.length); }
+        } else if (e.target.id === 'dirSearchInput') {
+          dirSearch = e.target.value;
+          renderActiveView();
+          const inp = $('dirSearchInput');
+          if (inp) { inp.focus(); inp.setSelectionRange(dirSearch.length, dirSearch.length); }
+        }
+      });
+
+      $('mainWorkspace').addEventListener('change', (e) => {
+        if (e.target.id === 'taskStatusSelect') {
+          taskStatusFilter = e.target.value;
+          renderActiveView();
+        } else if (e.target.id === 'docCategorySelect') {
+          docCategoryFilter = e.target.value;
+          renderActiveView();
+        }
+      });
+
+      $('mainWorkspace').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const fd = new FormData(form);
+        const payload = Object.fromEntries(fd.entries());
+        try {
+          if (form.id === 'createTaskForm') {
+            await api('/api/demo/tasks', { method: 'POST', body: JSON.stringify(payload) });
+            await loadWorkspace();
+            showToast('Demo task created.');
+          } else if (form.id === 'uploadDocForm') {
+            await api('/api/demo/documents', { method: 'POST', body: JSON.stringify(payload) });
+            await loadWorkspace();
+            showToast('Document uploaded into protected library.');
+          } else if (form.id === 'createAnnForm') {
+            await api('/api/demo/announcements', { method: 'POST', body: JSON.stringify(payload) });
+            await loadWorkspace();
+            showToast('Announcement published.');
+          } else if (form.id === 'submitTicketForm') {
+            const res = await api('/api/demo/tickets', { method: 'POST', body: JSON.stringify(payload) });
+            await loadWorkspace();
+            showToast(`IT Support Ticket ${res.ticket.ticketRef} submitted.`);
+          } else if (form.id === 'changePwForm') {
+            const res = await api('/api/demo/profile/password', { method: 'POST', body: JSON.stringify(payload) });
+            form.reset();
+            await loadBootstrap();
+            showToast(res.message);
+          } else if (form.id === 'newAssetForm') {
+            await api('/api/demo/assets', { method: 'POST', body: JSON.stringify(payload) });
+            await loadWorkspace();
+            showToast('IT asset registered.');
+          } else if (form.id === 'createEmployeeForm') {
+            const res = await api('/api/demo/users', { method: 'POST', body: JSON.stringify(payload) });
+            await loadBootstrap();
+            await loadWorkspace();
+            const out = $('createdUserResult');
+            if (out) {
+              out.textContent = res.user.status === 'pending_activation'
+                ? `Created Pending Account. One-Time Activation URL: ${res.issuedSecret}`
+                : `Created Active Account. Runtime Temporary Passcode: ${res.issuedSecret}`;
+              out.classList.remove('hidden');
+            }
+            showToast(`Employee ${res.user.email} created (${res.user.status}).`);
+          } else if (form.id === 'createDeptForm') {
+            await api('/api/demo/departments', { method: 'POST', body: JSON.stringify(payload) });
+            await loadWorkspace();
+            showToast('Department added.');
+          } else if (form.id === 'saveSettingsForm') {
+            await api('/api/demo/settings', { method: 'POST', body: JSON.stringify(payload) });
+            await loadWorkspace();
+            showToast('System & SMTP settings saved.');
+          }
+        } catch (err) {
+          showToast(err.message, 'danger');
+        }
+      });
+
+      // Boot sequence
+      loadBootstrap().then(() => {
+        if (authToken) loadWorkspace();
+      }).catch((err) => {
+        showToast('Failed to initialize interactive demo: ' + err.message, 'danger');
+      });
+    })();
+  </script>
+</body>
+</html>

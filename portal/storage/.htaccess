@@ -1,0 +1,14 @@
+# Deny all direct HTTP access to uploaded documents, install markers, and logs
+Options -Indexes
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+
+<IfModule mod_mime.c>
+    RemoveHandler .php .phtml .php5 .php7 .php8 .phar .cgi .pl .py .sh
+</IfModule>
