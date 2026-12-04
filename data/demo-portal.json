@@ -1,0 +1,511 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "roleSlug": "system_admin",
+      "roleName": "System Administrator",
+      "deptId": 1,
+      "deptName": "Administration",
+      "fullName": "Demo System Administrator",
+      "email": "admin.demo@mwangiwangonduandassociates.co.ke",
+      "jobTitle": "System Administrator",
+      "phone": "+254 700 000 101",
+      "ext": "101",
+      "status": "active",
+      "mustChangePassword": false,
+      "isDemo": true,
+      "passwordHash": "57355305090e9c6afd8c79a597e9334a:dd577ba9dd308f4d86453409365530408f99667fcddccda5588044c70859b2f8",
+      "demoPasscode": "@Uu4!V5XKj5g",
+      "lastLoginAt": null,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 2,
+      "roleSlug": "ceo",
+      "roleName": "CEO / Executive",
+      "deptId": 2,
+      "deptName": "Executive Management",
+      "fullName": "CPA Michael (Demo CEO)",
+      "email": "ceo.demo@mwangiwangonduandassociates.co.ke",
+      "jobTitle": "Managing Partner / CEO",
+      "phone": "+254 700 000 102",
+      "ext": "102",
+      "status": "active",
+      "mustChangePassword": false,
+      "isDemo": true,
+      "passwordHash": "64319f2fdb2c4ee2c3c406d63723f63b:1bab7a0ea3821a6f4d551cd24f11f793f53bf5ffb7a658256b13f13ee5f9f8bc",
+      "demoPasscode": "gP2vCZJ*eGtM",
+      "lastLoginAt": null,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 3,
+      "roleSlug": "audit_officer",
+      "roleName": "Audit Officer",
+      "deptId": 3,
+      "deptName": "Audit & Assurance",
+      "fullName": "Sarah Wanjiku (Demo Audit)",
+      "email": "audit.demo@mwangiwangonduandassociates.co.ke",
+      "jobTitle": "Senior Audit Associate",
+      "phone": "+254 700 000 103",
+      "ext": "201",
+      "status": "active",
+      "mustChangePassword": false,
+      "isDemo": true,
+      "passwordHash": "aad0683796286494d2a4b734f4e51ec7:9f21af3452659d99728925ea4861fcc13ddec9ceb7d1e9ca5ae91621d796255f",
+      "demoPasscode": "Y%MxCC7b&-Vv",
+      "lastLoginAt": null,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 4,
+      "roleSlug": "tax_officer",
+      "roleName": "Tax Officer",
+      "deptId": 4,
+      "deptName": "Tax Advisory",
+      "fullName": "David Kamau (Demo Tax)",
+      "email": "tax.demo@mwangiwangonduandassociates.co.ke",
+      "jobTitle": "Senior Tax Specialist",
+      "phone": "+254 700 000 104",
+      "ext": "301",
+      "status": "active",
+      "mustChangePassword": false,
+      "isDemo": true,
+      "passwordHash": "a83d265d2a1606f14b5177102e7bdbc0:5cc5d2ffdbf905154ac51c5aa8a51280f245d62531418449a695752be94e4f30",
+      "demoPasscode": "hAXs-Fm7qUwv",
+      "lastLoginAt": null,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 5,
+      "roleSlug": "it_admin",
+      "roleName": "IT Officer",
+      "deptId": 5,
+      "deptName": "Information Technology",
+      "fullName": "Brian Kiprop (Demo IT)",
+      "email": "it.demo@mwangiwangonduandassociates.co.ke",
+      "jobTitle": "IT & Systems Officer",
+      "phone": "+254 700 000 105",
+      "ext": "401",
+      "status": "active",
+      "mustChangePassword": false,
+      "isDemo": true,
+      "passwordHash": "6b9d0db0c318685301eb5f1eea57f4a2:6f27429c9228357f51ac73e5523ef720f9f9eea391093d8f340d62b617c560ca",
+      "demoPasscode": "BeEH2&59pue6",
+      "lastLoginAt": null,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 6,
+      "roleSlug": "marketing_officer",
+      "roleName": "Marketing Officer",
+      "deptId": 6,
+      "deptName": "Marketing & Client Relations",
+      "fullName": "Grace Njeri (Demo Marketing)",
+      "email": "marketing.demo@mwangiwangonduandassociates.co.ke",
+      "jobTitle": "Marketing & Comms Officer",
+      "phone": "+254 700 000 106",
+      "ext": "501",
+      "status": "active",
+      "mustChangePassword": false,
+      "isDemo": true,
+      "passwordHash": "2fb5def6d1d42f93c278ea37c31a9daa:10959088d0cd3f76af8e6f5de9aec2b7232015df92bc3534941a815a9ece500b",
+      "demoPasscode": "k@PVAeb6eG&a",
+      "lastLoginAt": null,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    }
+  ],
+  "departments": [
+    {
+      "id": 1,
+      "slug": "administration",
+      "name": "Administration",
+      "description": "Firm portal governance, user provisioning, and system configuration.",
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "slug": "executive",
+      "name": "Executive Management",
+      "description": "Managing partner oversight, quality review, and firm strategy.",
+      "isActive": true
+    },
+    {
+      "id": 3,
+      "slug": "audit",
+      "name": "Audit & Assurance",
+      "description": "Statutory audits, donor grant assurance, and ISA compliance.",
+      "isActive": true
+    },
+    {
+      "id": 4,
+      "slug": "tax",
+      "name": "Tax Advisory",
+      "description": "KRA corporate tax, VAT, PAYE compliance, and dispute support.",
+      "isActive": true
+    },
+    {
+      "id": 5,
+      "slug": "it",
+      "name": "Information Technology",
+      "description": "Infrastructure, SMTP/webmail operations, and internal support desk.",
+      "isActive": true
+    },
+    {
+      "id": 6,
+      "slug": "marketing",
+      "name": "Marketing & Client Relations",
+      "description": "Firm communications, proposals, and client advisory briefings.",
+      "isActive": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "[SAMPLE] Annual Statutory Audit Checklist — Manufacturing Client",
+      "description": "Verify trial balance reconciliation, fixed asset register schedules, and ISA 500 working paper sign-offs.",
+      "departmentId": 3,
+      "departmentName": "Audit & Assurance",
+      "createdBy": 1,
+      "priority": "High",
+      "status": "In Progress",
+      "category": "Statutory Audit",
+      "dueDate": "2026-12-09",
+      "assigneeIds": [
+        3
+      ],
+      "notes": [
+        {
+          "id": 1,
+          "authorName": "Sarah Wanjiku (Demo Audit)",
+          "text": "[SAMPLE] Opening balances tied cleanly to prior year audited financial statements.",
+          "createdAt": "2026-12-04T11:31:05.297Z"
+        }
+      ],
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 2,
+      "title": "[SAMPLE] Monthly VAT & PAYE iTax Filing Review",
+      "description": "Confirm client withholding tax certificates and reconcile input VAT schedules ahead of the 20th deadline.",
+      "departmentId": 4,
+      "departmentName": "Tax Advisory",
+      "createdBy": 2,
+      "priority": "Urgent",
+      "status": "Pending",
+      "category": "VAT Compliance",
+      "dueDate": "2026-12-06",
+      "assigneeIds": [
+        4
+      ],
+      "notes": [],
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 3,
+      "title": "[SAMPLE] Verify Truehost DAS127 TLS 1.2+ SMTP Transport",
+      "description": "Run post-deployment TLS verification against das127.truehost.cloud:587 and document DNS SPF/DKIM records.",
+      "departmentId": 5,
+      "departmentName": "Information Technology",
+      "createdBy": 1,
+      "priority": "Medium",
+      "status": "Under Review",
+      "category": "Infrastructure",
+      "dueDate": "2026-12-08",
+      "assigneeIds": [
+        5
+      ],
+      "notes": [],
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 4,
+      "title": "[SAMPLE] Publish Q2 IFRS & Tax Advisory Client Briefing",
+      "description": "Finalize layout for the quarterly East Africa regulatory briefing and coordinate partner review.",
+      "departmentId": 6,
+      "departmentName": "Marketing & Client Relations",
+      "createdBy": 2,
+      "priority": "Medium",
+      "status": "Pending",
+      "category": "Client Newsletter",
+      "dueDate": "2026-12-12",
+      "assigneeIds": [
+        6
+      ],
+      "notes": [],
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 5,
+      "title": "[SAMPLE] Quarterly Donor Grant Audit Peer Review",
+      "description": "Sample overdue follow-up item demonstrating overdue risk visibility across Executive & Audit KPIs.",
+      "departmentId": 3,
+      "departmentName": "Audit & Assurance",
+      "createdBy": 2,
+      "priority": "High",
+      "status": "Overdue",
+      "category": "Quality Assurance",
+      "dueDate": "2026-12-02",
+      "assigneeIds": [
+        3
+      ],
+      "notes": [],
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": 1,
+      "title": "[SAMPLE] MWA Staff Security & Confidentiality Handbook",
+      "description": "Firm-wide policy covering ICPAK confidentiality standards, password hygiene, and portal usage.",
+      "category": "Policy",
+      "departmentId": null,
+      "departmentName": "Company-Wide",
+      "visibility": "company",
+      "originalFilename": "MWA_Security_Handbook_SAMPLE.pdf",
+      "fileSize": 284160,
+      "uploadedBy": 1,
+      "uploaderName": "Demo System Administrator",
+      "sampleBody": "MWANGI WANGONDU & ASSOCIATES — DEMO SAMPLE POLICY\nStatus: NON-PRODUCTION DEMO PREVIEW\nAll MWA staff must protect client audit files and use strong personal passwords.",
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 2,
+      "title": "[SAMPLE] Audit Working Paper Template (ISA 315)",
+      "description": "Standardized risk assessment working paper template restricted to Audit & Assurance.",
+      "category": "Audit Working Paper",
+      "departmentId": 3,
+      "departmentName": "Audit & Assurance",
+      "visibility": "department",
+      "originalFilename": "ISA_315_Working_Paper_SAMPLE.xlsx",
+      "fileSize": 142336,
+      "uploadedBy": 3,
+      "uploaderName": "Sarah Wanjiku (Demo Audit)",
+      "sampleBody": "MWANGI WANGONDU & ASSOCIATES — AUDIT WORKING PAPER [SAMPLE]\nDepartment: Audit & Assurance\nDemonstrates department-level visibility isolation.",
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 3,
+      "title": "[SAMPLE] Partner Board Strategy Summary Q2",
+      "description": "Restricted executive briefing accessible strictly to CEO / Executive Management and System Admin.",
+      "category": "Executive Report",
+      "departmentId": 2,
+      "departmentName": "Executive Management",
+      "visibility": "restricted",
+      "originalFilename": "Executive_Board_Summary_SAMPLE.pdf",
+      "fileSize": 512000,
+      "uploadedBy": 2,
+      "uploaderName": "CPA Michael (Demo CEO)",
+      "sampleBody": "MWANGI WANGONDU & ASSOCIATES — RESTRICTED EXECUTIVE FILE [SAMPLE]\nOnly Executive Management and System Admin may download this file.",
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 4,
+      "title": "[SAMPLE] KRA Monthly Compliance Checklist 2026",
+      "description": "Tax Advisory departmental schedule covering PAYE, NSSF, SHIF, Housing Levy, and VAT due dates.",
+      "category": "Tax Compliance",
+      "departmentId": 4,
+      "departmentName": "Tax Advisory",
+      "visibility": "department",
+      "originalFilename": "KRA_Tax_Checklist_2026_SAMPLE.docx",
+      "fileSize": 98304,
+      "uploadedBy": 4,
+      "uploaderName": "David Kamau (Demo Tax)",
+      "sampleBody": "MWANGI WANGONDU & ASSOCIATES — TAX COMPLIANCE CHECKLIST [SAMPLE]\nDepartment: Tax Advisory.",
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    }
+  ],
+  "announcements": [
+    {
+      "id": 1,
+      "title": "[SAMPLE] Welcome to the MWA Employee Portal Interactive Demo",
+      "body": "Use the Role Switcher or sign in as any of the 6 .demo@ roles to verify department dashboards, RBAC permissions, task updates, IT support tickets, and protected document boundaries. No production records are affected.",
+      "category": "Company-Wide",
+      "departmentId": null,
+      "departmentName": "All Staff",
+      "isPinned": true,
+      "createdBy": 1,
+      "authorName": "Demo System Administrator",
+      "publishedAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 2,
+      "title": "[SAMPLE] Truehost DAS127 Scheduled Maintenance Advisory",
+      "body": "Sample IT notice: Automated MySQL portal backups run nightly; staff should submit access or webmail tickets directly through the IT Support Queue.",
+      "category": "IT Notice",
+      "departmentId": 5,
+      "departmentName": "Information Technology",
+      "isPinned": false,
+      "createdBy": 5,
+      "authorName": "Brian Kiprop (Demo IT)",
+      "publishedAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 3,
+      "title": "[SAMPLE] Statutory Filing Cutoff Reminder for Engagement Teams",
+      "body": "Sample Executive notice: All tax compliance working papers for April clients should be uploaded to the protected Document Library 48 hours before filing.",
+      "category": "Executive",
+      "departmentId": null,
+      "departmentName": "Executive Notice",
+      "isPinned": false,
+      "createdBy": 2,
+      "authorName": "CPA Michael (Demo CEO)",
+      "publishedAt": "2026-12-04T11:31:05.297Z"
+    }
+  ],
+  "tickets": [
+    {
+      "id": 1,
+      "ticketRef": "DEMO-TKT-2041",
+      "requesterId": 3,
+      "requesterName": "Sarah Wanjiku (Demo Audit)",
+      "departmentId": 3,
+      "departmentName": "Audit & Assurance",
+      "subject": "[SAMPLE] Configure Webmail IMAP on Mobile Device",
+      "category": "Email & Webmail",
+      "priority": "Medium",
+      "status": "Open",
+      "description": "Requesting Truehost DAS127 TLS configuration parameters for corporate email access.",
+      "resolutionNotes": "",
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 2,
+      "ticketRef": "DEMO-TKT-2042",
+      "requesterId": 4,
+      "requesterName": "David Kamau (Demo Tax)",
+      "departmentId": 4,
+      "departmentName": "Tax Advisory",
+      "subject": "[SAMPLE] VPN & Shared Drive Permission Sync",
+      "category": "Account Access",
+      "priority": "High",
+      "status": "In Progress",
+      "description": "Confirming access to Tax Compliance folder after quarterly password rotation.",
+      "resolutionNotes": "Assigned to IT Operations for directory verification.",
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    }
+  ],
+  "assets": [
+    {
+      "id": 1,
+      "assetTag": "DEMO-SRV-001",
+      "assetName": "Truehost cPanel Portal Subdomain [SAMPLE]",
+      "assetType": "Server / Domain",
+      "departmentName": "Information Technology",
+      "serialNumber": "DAS127-PORTAL",
+      "status": "Active",
+      "notes": "Staging PHP 8.2 / MySQL portal node"
+    },
+    {
+      "id": 2,
+      "assetTag": "DEMO-LPT-014",
+      "assetName": "Lenovo ThinkPad T14 Audit Workstation [SAMPLE]",
+      "assetType": "Laptop",
+      "departmentName": "Audit & Assurance",
+      "serialNumber": "PF3X9-DEMO",
+      "status": "Active",
+      "notes": "Encrypted BitLocker volume enabled"
+    },
+    {
+      "id": 3,
+      "assetTag": "DEMO-LIC-009",
+      "assetName": "SAGE / ERP Audit Analytics Seat [SAMPLE]",
+      "assetType": "Software License",
+      "departmentName": "Tax Advisory",
+      "serialNumber": "SAGE-DEMO-2026",
+      "status": "Active",
+      "notes": "Annual subscription active"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "[SAMPLE] Portal Demo Environment Ready",
+      "message": "Signed in under role: System Administrator. All sample actions remain strictly inside this isolated demo.",
+      "targetTab": "dashboard",
+      "isRead": false,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "title": "[SAMPLE] Portal Demo Environment Ready",
+      "message": "Signed in under role: CEO / Executive. All sample actions remain strictly inside this isolated demo.",
+      "targetTab": "dashboard",
+      "isRead": false,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 3,
+      "userId": 3,
+      "title": "[SAMPLE] Portal Demo Environment Ready",
+      "message": "Signed in under role: Audit Officer. All sample actions remain strictly inside this isolated demo.",
+      "targetTab": "dashboard",
+      "isRead": false,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 4,
+      "userId": 4,
+      "title": "[SAMPLE] Portal Demo Environment Ready",
+      "message": "Signed in under role: Tax Officer. All sample actions remain strictly inside this isolated demo.",
+      "targetTab": "dashboard",
+      "isRead": false,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 5,
+      "userId": 5,
+      "title": "[SAMPLE] Portal Demo Environment Ready",
+      "message": "Signed in under role: IT Officer. All sample actions remain strictly inside this isolated demo.",
+      "targetTab": "dashboard",
+      "isRead": false,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    },
+    {
+      "id": 6,
+      "userId": 6,
+      "title": "[SAMPLE] Portal Demo Environment Ready",
+      "message": "Signed in under role: Marketing Officer. All sample actions remain strictly inside this isolated demo.",
+      "targetTab": "dashboard",
+      "isRead": false,
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": 1,
+      "actorName": "System Seed",
+      "actorEmail": "system@demo.local",
+      "action": "demo_environment_initialized",
+      "entityType": "system",
+      "details": "Initialized 6 .demo@ accounts and isolated [SAMPLE] workspace records.",
+      "createdAt": "2026-12-04T11:31:05.297Z"
+    }
+  ],
+  "settings": {
+    "companyName": "Mwangi Wangondu & Associates",
+    "portalTitle": "MWA Employee & Operations Portal (DEMO)",
+    "sessionTimeoutMinutes": 45,
+    "maxUploadMb": 10,
+    "smtpHost": "das127.truehost.cloud",
+    "smtpPort": 587,
+    "smtpEncryption": "tls",
+    "smtpFromEmail": "admin@mwangiwangonduandassociates.co.ke",
+    "smtpUsername": "admin@mwangiwangonduandassociates.co.ke",
+    "smtpConfigured": false
+  },
+  "nextIds": {
+    "user": 7,
+    "dept": 7,
+    "task": 6,
+    "note": 2,
+    "doc": 5,
+    "ann": 4,
+    "ticket": 3,
+    "asset": 4,
+    "notif": 7,
+    "log": 2
+  }
+}
