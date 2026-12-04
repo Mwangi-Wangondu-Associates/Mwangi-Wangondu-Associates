@@ -233,8 +233,8 @@ img {
 .navbar-nav .nav-link {
   color: rgba(255, 255, 255, 0.9) !important;
   font-weight: 500;
-  font-size: 0.95rem;
-  padding: 0.6rem 1rem !important;
+  font-size: 0.92rem;
+  padding: 0.55rem 0.78rem !important;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
   position: relative;
@@ -254,8 +254,8 @@ img {
   content: '';
   position: absolute;
   bottom: 2px;
-  left: 1rem;
-  right: 1rem;
+  left: 0.78rem;
+  right: 0.78rem;
   height: 2px;
   background-color: var(--accent-color);
   border-radius: 2px;
@@ -263,12 +263,12 @@ img {
 
 .nav-portal-link {
   color: #f8fafc !important;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   background: rgba(255, 255, 255, 0.08);
-  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
   border-radius: var(--radius-sm);
-  padding: 0.62rem 1rem !important;
+  padding: 0.52rem 0.88rem !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
